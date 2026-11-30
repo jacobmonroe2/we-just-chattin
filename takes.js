@@ -1,4 +1,4 @@
-// Pick a side: agree/disagree on real prompts, with the running split.
+// Prompts: agree/disagree on real prompts, with the running split.
 // Votes post into a Google Form (VOTES.action / VOTES.fields) and the linked Sheet is
 // shared read-only by link, so the page reads the tallies back as CSV (VOTES.csv). The sheet
 // can lag a vote by a moment, so your own vote is added locally until it shows up.
