@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pick a side · We Just Chattin</title>
-  <meta name="description" content="Real prompts from We Just Chattin sessions and the Yard. Agree or disagree, then see how everyone else split.">
+  <meta name="description" content="Real prompts from We Just Chattin sessions and the Yard. Yes or no, then see how everyone else split.">
   <meta property="og:title" content="Pick a side · We Just Chattin">
-  <meta property="og:description" content="Agree or disagree, then see the split.">
+  <meta property="og:description" content="Yes or no, then see the split.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
   <header class="nav">
@@ -31,7 +31,7 @@
     <section class="section page-head">
       <p class="label">Pick a side</p>
       <h1 class="display">Where do you <em>stand?</em></h1>
-      <p class="section-lede">Real prompts from our sessions, the Yard and your submissions. Agree or disagree, then see how everyone else split.</p>
+      <p class="section-lede">Real prompts from our sessions, the Yard and your submissions. Yes or no, then see how everyone else split.</p>
       <div class="takes-tabs" role="tablist" aria-label="Filter prompts">
         <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
         <button type="button" role="tab" aria-selected="false" data-filter="session">Sessions</button>
@@ -49,13 +49,13 @@
         <p class="take-text" id="take-text"></p>
         <p class="take-src" id="take-src"></p>
         <div class="take-actions">
-          <button type="button" class="vote agree" data-vote="agree">Agree</button>
-          <button type="button" class="vote disagree" data-vote="disagree">Disagree</button>
+          <button type="button" class="vote yes" data-vote="yes">Yes</button>
+          <button type="button" class="vote no" data-vote="no">No</button>
           <span class="take-hint" id="take-hint">Pick a side to see the split</span>
         </div>
         <div class="split" id="split" hidden>
-          <div class="split-bar"><span class="split-agree" id="split-agree"></span></div>
-          <div class="split-nums"><span id="split-a"></span><span id="split-d"></span></div>
+          <div class="split-bar"><span class="split-yes" id="split-yes"></span></div>
+          <div class="split-nums"><span id="split-y"></span><span id="split-n"></span></div>
           <p class="split-count" id="split-count"></p>
         </div>
       </article>
@@ -99,6 +99,6 @@
   </footer>
 
   <script src="site.js?v=18"></script>
-  <script src="takes.js?v=1"></script>
+  <script src="takes.js?v=2"></script>
 </body>
 </html>

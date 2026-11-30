@@ -1,4 +1,4 @@
-// Pick a side: prompts you can agree or disagree with, with the running split.
+// Pick a side: yes/no on real prompts, with the running split.
 // Votes post into a Google Form (VOTES.action / VOTES.fields) and the linked Sheet is
 // shared read-only by link, so the page reads the tallies back as CSV (VOTES.csv). The sheet
 // can lag a vote by a moment, so your own vote is added locally until it shows up.
@@ -30,7 +30,7 @@ const SRC_LABEL = { session: 'Put on the screen at a session', street: 'Asked on
 const root = document.getElementById('take');
 if (root) {
   const $ = id => document.getElementById(id);
-  const counts = {};            // id -> { agree, disagree }
+  const counts = {};            // id -> { yes, no }
   let fetchedAt = 0;
   let mine = {};
   try { mine = JSON.parse(localStorage.getItem('wjc_votes') || '{}'); } catch (e) {}
@@ -38,7 +38,7 @@ if (root) {
   let i = 0;
 
   const tally = id => {
-    const c = Object.assign({ agree: 0, disagree: 0 }, counts[id] || {});
+    const c = Object.assign({ yes: 0, no: 0 }, counts[id] || {});
     const m = mine[id];
     if (m && (!fetchedAt || m.at > fetchedAt - 6 * 60 * 1000)) c[m.vote] += 1;   // not in the published sheet yet
     return c;
@@ -55,11 +55,11 @@ if (root) {
     $('take-hint').hidden = !!m;
     const s = $('split'); s.hidden = !m;
     if (m) {
-      const c = tally(t.id), n = c.agree + c.disagree;
-      const pa = n ? Math.round(c.agree / n * 100) : 0;
-      $('split-agree').style.width = pa + '%';
-      $('split-a').textContent = pa + '% agree';
-      $('split-d').textContent = (100 - pa) + '% disagree';
+      const c = tally(t.id), n = c.yes + c.no;
+      const py = n ? Math.round(c.yes / n * 100) : 0;
+      $('split-yes').style.width = py + '%';
+      $('split-y').textContent = py + '% yes';
+      $('split-n').textContent = (100 - py) + '% no';
       $('split-count').textContent = n === 1 ? 'You’re the first vote.' : n + ' votes' + (VOTES.csv ? '' : ' so far on this device');
     }
     const dots = $('take-dots'); dots.innerHTML = '';
@@ -96,8 +96,8 @@ if (root) {
         const cells = line.match(/("([^"]|"")*"|[^,]*)(,|$)/g); if (!cells) return;
         const v = cells.map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'));
         const id = v[1], vote = (v[2] || '').toLowerCase();
-        if (!id || (vote !== 'agree' && vote !== 'disagree')) return;
-        counts[id] = counts[id] || { agree: 0, disagree: 0 }; counts[id][vote] += 1;
+        if (!id || (vote !== 'yes' && vote !== 'no')) return;
+        counts[id] = counts[id] || { yes: 0, no: 0 }; counts[id][vote] += 1;
       });
       fetchedAt = Date.now(); render();
     }).catch(() => {});
