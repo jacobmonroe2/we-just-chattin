@@ -8,22 +8,22 @@ const VOTES = {
   csv: 'https://docs.google.com/spreadsheets/d/1iAIkxK-YEKR55jgVtnIIRIOrFcXuAxtB2YZaF51OMwY/gviz/tq?tqx=out:csv&sheet=Form%20Responses%201'
 };
 const TAKES = [
-  { id: 'liberation',   src: 'session',   where: 'Session 6 · Founders Library', text: 'Black Americans are further from liberation today than during slavery.' },
-  { id: 'homophobic',   src: 'session',   where: 'Session 6 · Founders Library', text: 'Black women are more homophobic than Black men.' },
-  { id: 'bodypos',      src: 'session',   where: 'Session 6 · Founders Library', text: 'Body positivity makes an excuse for obesity.' },
-  { id: 'girlbff',      src: 'session',   where: 'Session 6 · Founders Library', text: 'It’s not okay for a guy to have a girl best friend.' },
-  { id: 'whiteschools', src: 'session',   where: 'Session 4 · Founders Library', text: 'Black parents shouldn’t put their kids in white schools.' },
-  { id: 'christian',    src: 'session',   where: 'Session 4 · Founders Library', text: 'Howard is a Christian school.' },
-  { id: 'dl',           src: 'street',    where: 'The Yard',                      text: 'Calling a man DL is homophobic.' },
-  { id: 'ancestors',    src: 'street',    where: 'The Yard',                      text: 'We’re failing our ancestors.' },
-  { id: 'cheat',        src: 'street',    where: 'The Yard',                      text: 'You can be in love and still cheat.' },
-  { id: 'haircut',      src: 'street',    where: 'The Yard',                      text: 'You should cut your hair for a job.' },
-  { id: 'marriage',     src: 'street',    where: 'The Yard',                      text: 'Marriage is outdated.' },
-  { id: 'colorism',     src: 'submitted', where: 'Submitted',                     text: 'Lightskins cannot face colorism.' },
-  { id: 'bodycount',    src: 'submitted', where: 'Submitted',                     text: 'Body count shouldn’t matter.' },
-  { id: 'money',        src: 'submitted', where: 'Submitted',                     text: 'Money can buy happiness.' },
-  { id: 'interracial',  src: 'submitted', where: 'Submitted',                     text: 'It is anti-Black to date someone outside of our race.' },
-  { id: 'gentle',       src: 'submitted', where: 'Submitted',                     text: 'Gentle parenting does not work.' }
+  { id: 'liberation',   src: 'ours',      where: 'Session 6 · Founders Library', text: 'Black Americans are further from liberation today than during slavery.' },
+  { id: 'homophobic',   src: 'ours',      where: 'Session 6 · Founders Library', text: 'Black women are more homophobic than Black men.' },
+  { id: 'bodypos',      src: 'ours',      where: 'Session 6 · Founders Library', text: 'Body positivity makes an excuse for obesity.' },
+  { id: 'girlbff',      src: 'ours',      where: 'Session 6 · Founders Library', text: 'It’s not okay for a guy to have a girl best friend.' },
+  { id: 'whiteschools', src: 'ours',      where: 'Session 4 · Founders Library', text: 'Black parents shouldn’t put their kids in white schools.' },
+  { id: 'christian',    src: 'ours',      where: 'Session 4 · Founders Library', text: 'Howard is a Christian school.' },
+  { id: 'dl',           src: 'ours',      where: 'The Yard',                      text: 'Calling a man DL is homophobic.' },
+  { id: 'ancestors',    src: 'ours',      where: 'The Yard',                      text: 'We’re failing our ancestors.' },
+  { id: 'cheat',        src: 'ours',      where: 'The Yard',                      text: 'You can be in love and still cheat.' },
+  { id: 'haircut',      src: 'ours',      where: 'The Yard',                      text: 'You should cut your hair for a job.' },
+  { id: 'marriage',     src: 'ours',      where: 'The Yard',                      text: 'Marriage is outdated.' },
+  { id: 'colorism',     src: 'community', where: 'Submitted',                     text: 'Lightskins cannot face colorism.' },
+  { id: 'bodycount',    src: 'community', where: 'Submitted',                     text: 'Body count shouldn’t matter.' },
+  { id: 'money',        src: 'community', where: 'Submitted',                     text: 'Money can buy happiness.' },
+  { id: 'interracial',  src: 'community', where: 'Submitted',                     text: 'It is anti-Black to date someone outside of our race.' },
+  { id: 'gentle',       src: 'community', where: 'Submitted',                     text: 'Gentle parenting does not work.' }
 ];
 
 const root = document.getElementById('take');
