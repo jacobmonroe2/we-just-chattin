@@ -214,11 +214,13 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
   .attend-media { grid-template-columns: minmax(0, 200px) 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 600px) {
+@media (max-width: 960px) {
   .menu-btn { display: block; }
   .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
   .nav nav.open { display: flex; }
   .nav nav a { width: 100%; padding: 1rem var(--gutter); border-top: 1px solid var(--border); }
+}
+@media (max-width: 600px) {
   .nav-cta { border-radius: 0 !important; }
   .wall { grid-template-columns: repeat(2, 1fr); }
   .wall video:nth-child(n+3) { display: none; }
