@@ -40,12 +40,12 @@ Pulled from public pages on Nov 15, 2026. Update them as they grow.
 
 | Metric | Value | Source |
 | --- | --- | --- |
-| TikTok views | 11.5M across 132 videos | tiktok.com/@wejchattin |
-| TikTok followers / likes | 10.1K / 1.4M | tiktok.com/@wejchattin |
-| Instagram followers / posts | 10K / 198 | instagram.com/wejchattin |
+| TikTok views | 11.5M (Nov 15) | tiktok.com/@wejchattin |
+| TikTok followers / likes | 13.8K / 1.7M (Nov 30) | tiktok.com/@wejchattin |
+| Instagram followers | 11K (Nov 30) | instagram.com/wejchattin |
 | Instagram reel views | 15.3M across 187 reels (top reel 4.8M, 17 past 100K) | WJC Instagram Reels Tracker (Google Sheet), Reels tab |
 | Instagram post & carousel views | 2.7M (top carousel 1.7M) | same sheet, Posts & Carousels tab |
-| YouTube | 92 subscribers, 100 shorts | youtube.com/@WejChattin |
+| YouTube subscribers | 370 (Nov 30) | youtube.com/@WejChattin |
 | Events | 9 hosted on Posh | posh.vip/e/walk-n-talk-1 |
 
 ## Still placeholder
