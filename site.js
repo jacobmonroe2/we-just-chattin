@@ -66,7 +66,7 @@ document.querySelectorAll('.wall video').forEach((v, i) => {
 // (forms.gle/vDZNpmKJJKwaNk2fA). Field IDs come from that form's viewform page.
 const GFORM = {
   action: 'https://docs.google.com/forms/d/e/1FAIpQLSc9SlSyv2TjT7oyOdWRL9bVRzURPA8oCS2pVTiSn0mSEm655A/formResponse',
-  fields: { prompt: 'entry.603961555', name: 'entry.1803886240', ideas: 'entry.1909569520' }
+  fields: { prompt: 'entry.603961555', ideas: 'entry.1909569520' }
 };
 const pform = document.getElementById('prompt-form');
 if (pform) {
@@ -82,7 +82,6 @@ if (pform) {
     status.className = 'prompt-status'; status.textContent = 'Sending\u2026'; submit.disabled = true;
     const body = new URLSearchParams();
     body.set(GFORM.fields.prompt, data.prompt.trim());
-    body.set(GFORM.fields.name, (data.name || '').trim());
     body.set(GFORM.fields.ideas, (data.ideas || '').trim());
     try {
       await fetch(GFORM.action, { method: 'POST', mode: 'no-cors', body });
