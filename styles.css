@@ -430,3 +430,13 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 @media (max-width: 600px) { .role-grid { grid-template-columns: 1fr; } }
 .submit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px dashed var(--border); border-radius: var(--radius); }
 .submit-cta p { margin: 0; font-weight: 700; font-size: 1.05rem; }
+
+/* ---------- Chapter themes: add class="theme-<school>" to a chapter page's <body> ---------- */
+.theme-howard { --bg: #001a2e; --bg-2: #002644; --surface: #003055; --border: #1d4a70; --accent: #e51937; --accent-ink: #fff; --yellow: #ffffff; --red: #e51937; --muted: #b9c6d3; }
+.theme-howard .nav { background: rgba(0,26,46,0.9); }
+.theme-howard .hero::before { background: linear-gradient(to bottom, rgba(0,26,46,0.6), rgba(0,26,46,0.72) 60%, var(--bg) 100%); }
+.theme-howard .btn.primary::before { background: #fff; color: #e51937; }
+.theme-howard .chip { background: rgba(229,25,55,0.2); color: #ff8d9d; }
+.theme-howard .next-event { background: #e51937; }
+.theme-howard .recap-card a, .theme-howard .crumb a { color: #ff8d9d; }
+.chapter-logo { width: min(320px, 70vw); height: auto; margin: 0 auto 1.25rem; display: block; }
