@@ -14,6 +14,7 @@ Live: https://jacobmonroe2.github.io/we-just-chattin/
 - `about.html` — group photo + mission paragraph (placeholder until the team sends it), founder letter, team.
 - `index.html` — video-wall hero with the mission, stats, most-watched reel (TikTok and Instagram embeds of the top videos by views, ids hard-coded in the HTML), channels, next event, team, partner CTA
 - `chapters/index.html` — Chapters index (one card per university; "Your campus" card for new chapters)
+- `chapters/start.html` — Start a chapter: what a lead does, what we look for, link to the chapter application Google Form.
 - `chapters/howard.html` — Howard University chapter page (intro, team, events). Copy it for a new school.
 - `partnerships.html` — metrics, audience, offerings, past work, contact
 - `styles.css` · `site.js` (mobile menu, lazy clip playback, tap-for-sound)
