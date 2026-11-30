@@ -440,3 +440,38 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 .theme-howard .next-event { background: #e51937; }
 .theme-howard .recap-card a, .theme-howard .crumb a { color: #ff8d9d; }
 .chapter-logo { width: min(320px, 70vw); height: auto; margin: 0 auto 1.25rem; display: block; }
+
+/* ---------- Chapter page (newspaper layout) ---------- */
+.hu-head { background: #003a63; text-align: center; padding: clamp(6rem, 12vw, 8rem) var(--gutter) 2.5rem; }
+.hu-head .crumb { margin-bottom: 1.25rem; }
+.hu-head .chapter-logo { width: min(240px, 60vw); margin-bottom: 1rem; }
+.hu-head h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); margin: 0 0 1.25rem; }
+.hu-head h1 em { color: #fff; display: block; font-size: 1.6em; }
+.hu-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.hu-pills a { display: inline-flex; align-items: center; gap: 0.4rem; border: 2px solid #fff; border-radius: 999px; padding: 0.4rem 1.1rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+.hu-pills a:hover { background: #fff; color: #003a63; }
+.hu-pills .icon, .hu-ig .icon { width: 1rem; height: 1rem; }
+.hu-feature { background: #e51937; }
+.hu-feature-inner { max-width: var(--max); margin: 0 auto; padding: 2rem var(--gutter); display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; color: #fff; text-decoration: none; }
+.hu-feature img { width: 100%; height: auto; display: block; }
+.hu-feature h2 { font-family: "Montserrat", sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(1.7rem, 3.4vw, 2.8rem); margin: 0.5rem 0 1rem; }
+.hu-feature .hu-kicker, .hu-feature .hu-date { color: #fff; }
+.hu-go { display: inline-block; margin-top: 1rem; font-weight: 700; border-bottom: 2px solid #fff; }
+.hu-kicker { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8d9d; text-decoration: underline; text-underline-offset: 3px; }
+.hu-date { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.hu-main { max-width: var(--max); margin: 0 auto; padding: 2.5rem var(--gutter) 4rem; display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start; scroll-margin-top: 5rem; }
+.hu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.hu-card { display: block; color: var(--text); text-decoration: none; }
+.hu-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; margin-bottom: 0.9rem; }
+.hu-card h3 { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 1.1rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0.45rem 0; }
+.hu-card:hover h3 { text-decoration: underline; }
+.hu-side { background: #003a63; padding: 2rem 1.5rem; text-align: center; scroll-margin-top: 5rem; }
+.hu-side h2 { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 1.4rem; line-height: 1.15; margin: 0 0 1rem; }
+.hu-ig { display: inline-flex; align-items: center; gap: 0.45rem; color: #fff; font-weight: 700; text-decoration: none; }
+.hu-ig:hover { text-decoration: underline; }
+.hu-when { color: var(--muted); font-size: 0.9rem; margin: 1rem 0 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.25); }
+.hu-team { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.hu-team strong { display: block; color: #ff8d9d; font-weight: 700; }
+.hu-team span { font-size: 0.9rem; }
+@media (max-width: 960px) { .hu-main { grid-template-columns: 1fr; } .hu-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .hu-feature-inner { grid-template-columns: 1fr; } .hu-grid { grid-template-columns: 1fr; } }
