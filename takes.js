@@ -25,7 +25,6 @@ const TAKES = [
   { id: 'interracial',  src: 'submitted', where: 'Submitted',                     text: 'It is anti-Black to date someone outside of our race.' },
   { id: 'gentle',       src: 'submitted', where: 'Submitted',                     text: 'Gentle parenting does not work.' }
 ];
-const SRC_LABEL = { session: 'Put on the screen at a session', street: 'Asked on the Yard', submitted: 'Submitted by a reader' };
 
 const root = document.getElementById('take');
 if (root) {
@@ -49,10 +48,8 @@ if (root) {
     $('take-num').textContent = '#' + (i + 1);
     $('take-where').textContent = t.where;
     $('take-text').textContent = t.text;
-    $('take-src').textContent = SRC_LABEL[t.src] || '';
     const m = mine[t.id];
     root.querySelectorAll('.vote').forEach(b => { b.classList.toggle('picked', !!m && m.vote === b.dataset.vote); b.disabled = !!m; });
-    $('take-hint').textContent = m ? 'Locked in. Next one \u2192' : 'Pick a side to see the split';
     const s = $('split'); s.hidden = !m;
     if (m) {
       const c = tally(t.id), n = c.agree + c.disagree;
