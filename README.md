@@ -23,7 +23,7 @@ Live: https://jacobmonroe2.github.io/we-just-chattin/
 
 - `assets/logo.png` — WJC logo (transparent)
 - `assets/hero/wall-1..5.mp4` + `.jpg` — hero video wall. Each column is twelve 4-second answer segments (host and whip-pan trimmed off) from the 60 Instagram cuts, 720x1280 (from the 4K masters in ~/Desktop/WJC Clips), no audio.
-- `assets/hero/wall-sessions.mp4`, `wall-walk.mp4` — Sessions and Walk N' Talk columns for the home hero, built as slow pans over event photos (720x1280, 12 x 4s). Home hero order: street, sessions, walk, street, street, with format labels in `.wall-tags`. Swap in real footage at the same size when it exists.
+- `assets/hero/wall-sessions.mp4`, `wall-walk.mp4` — Sessions and Walk N' Talk columns for the home hero (720x1280). Sessions is slow pans over event photos; Walk N' Talk mixes two caption-free shots from the Sep 16 recap (Downloads/walkntalk.mp4, 22.9–30.6s, logos cropped off) with photo pans. Home hero order: street, sessions, walk, street, street, with format labels in `.wall-tags`. Swap in real footage at the same size when it exists.
   Re-encode new clips the same way:
   ```bash
   ffmpeg -i IN.mp4 -t 20 -vf "scale=720:1280,fps=30" -c:v libx264 -crf 31 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 64k -ac 1 assets/clips/clip-15.mp4
