@@ -46,7 +46,6 @@ if (root) {
   const render = () => {
     const t = list[i];
     $('take-num').textContent = '#' + (i + 1);
-    $('take-where').textContent = t.where;
     $('take-text').textContent = t.text;
     const m = mine[t.id];
     root.querySelectorAll('.vote').forEach(b => { b.classList.toggle('picked', !!m && m.vote === b.dataset.vote); b.disabled = !!m; });
