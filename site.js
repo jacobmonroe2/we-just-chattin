@@ -91,3 +91,18 @@ if (pform) {
     submit.disabled = false;
   });
 }
+
+// Home hero: one sizzle video cutting street interview, Walk N' Talk, session every 3.5s; label follows the cut
+const heroVid = document.querySelector('.hero-video');
+const fmtTag = document.getElementById('format-tag');
+if (heroVid) {
+  heroVid.play().catch(() => {});
+  if (fmtTag) {
+    const FORMATS = ['Street interviews', 'Walk N\u2019 Talk', 'Sessions'];
+    let last = -1;
+    heroVid.addEventListener('timeupdate', () => {
+      const k = Math.floor(heroVid.currentTime / 3.5) % FORMATS.length;
+      if (k !== last) { last = k; fmtTag.textContent = FORMATS[k]; fmtTag.classList.remove('pop'); void fmtTag.offsetWidth; fmtTag.classList.add('pop'); }
+    });
+  }
+}

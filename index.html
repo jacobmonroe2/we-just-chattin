@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=42">
+  <link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
   <header class="nav">
@@ -29,16 +29,8 @@
   <main>
     <!-- HERO: full-bleed video wall (Atlas / Rox) + centered serif statement (Grail) -->
     <section class="hero">
-      <div class="wall" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-1.jpg"><source src="assets/hero/wall-1.mp4" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-sessions.jpg"><source src="assets/hero/wall-sessions.mp4" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-walk.jpg?v=3"><source src="assets/hero/wall-walk.mp4?v=3" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-3.jpg"><source src="assets/hero/wall-3.mp4" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-5.jpg"><source src="assets/hero/wall-5.mp4" type="video/mp4"></video>
-      </div>
-      <div class="wall-tags" aria-hidden="true">
-        <span>Street interviews</span><span>Sessions</span><span>Walk N&rsquo; Talk</span><span></span><span></span>
-      </div>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero/sizzle.jpg" aria-hidden="true"><source src="assets/hero/sizzle.mp4" type="video/mp4"></video>
+      <span class="format-tag" id="format-tag" aria-hidden="true">Street interviews</span>
       <div class="hero-inner">
         <h1>Building <em>community</em> through thought&#8209;provoking <em>conversations.</em></h1>
         <div class="actions center">
@@ -149,7 +141,7 @@
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="site.js?v=19"></script>
+  <script src="site.js?v=20"></script>
   <script src="takes.js?v=7"></script>
 </body>
 </html>
