@@ -92,17 +92,18 @@ if (pform) {
   });
 }
 
-// Home hero: one sizzle video cutting street interview, Walk N' Talk, session every 3.5s; label follows the cut
+// Home hero: one full-bleed sizzle video. Wide cut for landscape screens, full-height cut for portrait screens.
 const heroVid = document.querySelector('.hero-video');
-const fmtTag = document.getElementById('format-tag');
 if (heroVid) {
-  heroVid.play().catch(() => {});
-  if (fmtTag) {
-    const FORMATS = ['Street interviews', 'Walk N\u2019 Talk', 'Sessions'];
-    let last = -1;
-    heroVid.addEventListener('timeupdate', () => {
-      const k = Math.floor(heroVid.currentTime / 3.5) % FORMATS.length;
-      if (k !== last) { last = k; fmtTag.textContent = FORMATS[k]; fmtTag.classList.remove('pop'); void fmtTag.offsetWidth; fmtTag.classList.add('pop'); }
-    });
-  }
+  const pick = () => {
+    const tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+    const src = tall ? heroVid.dataset.tall : heroVid.dataset.wide;
+    if (heroVid.getAttribute('src') !== src) {
+      heroVid.poster = src.replace('.mp4', '.jpg');
+      heroVid.src = src;
+      heroVid.play().catch(() => {});
+    }
+  };
+  pick();
+  window.matchMedia('(max-aspect-ratio: 1/1)').addEventListener('change', pick);
 }
