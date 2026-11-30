@@ -23,7 +23,7 @@ Live: https://jacobmonroe2.github.io/we-just-chattin/
 
 - `assets/logo.png` — WJC logo (transparent)
 - `assets/hero/wall-1..5.mp4` + `.jpg` — hero video wall. Each column is twelve 4-second answer segments (host and whip-pan trimmed off) from the 60 Instagram cuts, 720x1280 (from the 4K masters in ~/Desktop/WJC Clips), no audio.
-- `assets/hero/sizzle-wide.mp4` (1920x1080) + `sizzle-tall.mp4` (720x1280), each with a `.jpg` poster — home hero: one full-bleed video alternating street interviews and Walk N' Talk, 3.5s cuts, 38.5s. `site.js` loads the tall cut on portrait screens. Interview clips are cropped from the 4K masters in ~/Desktop/WJC Clips; walk clips from Downloads/siz.mp4. Add session video the same way when it exists.
+- `assets/hero/mix-1..5.mp4` + `.jpg` — home hero wall: five 48s columns (720x1280) alternating 4s street-interview answers (from ~/Desktop/WJC Clips) with 4s Walk N' Talk shots (Downloads/siz.mp4). Other pages still use `wall-1..5` (interviews only).
   Re-encode new clips the same way:
   ```bash
   ffmpeg -i IN.mp4 -t 20 -vf "scale=720:1280,fps=30" -c:v libx264 -crf 31 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 64k -ac 1 assets/clips/clip-15.mp4

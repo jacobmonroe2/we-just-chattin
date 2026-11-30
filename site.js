@@ -92,18 +92,3 @@ if (pform) {
   });
 }
 
-// Home hero: one full-bleed sizzle video. Wide cut for landscape screens, full-height cut for portrait screens.
-const heroVid = document.querySelector('.hero-video');
-if (heroVid) {
-  const pick = () => {
-    const tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-    const src = tall ? heroVid.dataset.tall : heroVid.dataset.wide;
-    if (heroVid.getAttribute('src') !== src) {
-      heroVid.poster = src.replace('.mp4', '.jpg');
-      heroVid.src = src;
-      heroVid.play().catch(() => {});
-    }
-  };
-  pick();
-  window.matchMedia('(max-aspect-ratio: 1/1)').addEventListener('change', pick);
-}
