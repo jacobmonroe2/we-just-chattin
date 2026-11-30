@@ -76,6 +76,8 @@ main > .section, main > .stats, main > .cta-band, main > .logo-strip { max-width
 .wall { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
 .wall.three { grid-template-columns: repeat(3, 1fr); }
 .wall video { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9); }
+.wall-tags { position: absolute; left: 0; right: 0; top: 5.25rem; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+.wall-tags span { justify-self: center; font-family: "Permanent Marker", cursive; font-size: clamp(0.85rem, 1.3vw, 1.05rem); color: var(--yellow); text-shadow: 0 1px 6px rgba(0,0,0,0.6); transform: rotate(-3deg); white-space: nowrap; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(10,10,10,0.55), rgba(10,10,10,0.62) 60%, var(--bg) 100%); }
 .hero-inner { max-width: 60rem; }
 .hero .lede { color: rgba(244,241,234,0.8); }
@@ -209,6 +211,8 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 @media (max-width: 900px) {
   .wall { grid-template-columns: repeat(3, 1fr); }
   .wall video:nth-child(n+4) { display: none; }
+  .wall-tags { grid-template-columns: repeat(3, 1fr); }
+  .wall-tags span:nth-child(n+4) { display: none; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .attend { grid-template-columns: 1fr; }
   .attend-media { grid-template-columns: minmax(0, 200px) 1fr; }
@@ -224,6 +228,8 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
   .nav-cta { border-radius: 0 !important; }
   .wall { grid-template-columns: repeat(2, 1fr); }
   .wall video:nth-child(n+3) { display: none; }
+  .wall-tags { grid-template-columns: repeat(2, 1fr); }
+  .wall-tags span:nth-child(n+3) { display: none; }
   .hero { min-height: 86vh; padding: 5rem var(--gutter) 4rem; }
   .foot-grid { grid-template-columns: 1fr; }
   .stats, .stats.big { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -238,6 +244,7 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 }
 @media (prefers-reduced-motion: reduce) {
   .wall video { display: none; }
+  .wall-tags { display: none; }
   .hero { background: var(--bg-2); }
 }
 
