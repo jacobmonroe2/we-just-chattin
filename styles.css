@@ -474,6 +474,6 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 @media (max-width: 960px) { .hu-main { grid-template-columns: 1fr; } .hu-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .hu-feature-inner { grid-template-columns: 1fr; } .hu-grid { grid-template-columns: 1fr; } }
 .submit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 2.75rem); background: var(--yellow); color: #141200; border-radius: var(--radius); }
-.submit-cta strong { display: block; font-family: "Montserrat", sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(1.4rem, 2.8vw, 2rem); margin-bottom: 0.35rem; }
+.submit-cta strong { display: block; font-family: "Montserrat", sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(1.4rem, 2.8vw, 2rem); margin-bottom: 0; }
 .submit-cta p { margin: 0; color: #141200; opacity: 0.8; }
 .submit-cta .btn { font-size: 1.05rem; }
