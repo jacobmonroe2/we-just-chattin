@@ -428,8 +428,6 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 .looking .checks { margin-bottom: 2rem; }
 @media (max-width: 900px) { .role-grid { grid-template-columns: 1fr 1fr; } .strip { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .role-grid { grid-template-columns: 1fr; } }
-.submit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px dashed var(--border); border-radius: var(--radius); }
-.submit-cta p { margin: 0; font-weight: 700; font-size: 1.05rem; }
 
 /* ---------- Chapter themes: add class="theme-<school>" to a chapter page's <body> ---------- */
 .theme-howard { --bg: #001a2e; --bg-2: #002644; --surface: #003055; --border: #1d4a70; --accent: #e51937; --accent-ink: #fff; --yellow: #ffffff; --red: #e51937; --muted: #b9c6d3; }
@@ -475,3 +473,7 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 .hu-team span { font-size: 0.9rem; }
 @media (max-width: 960px) { .hu-main { grid-template-columns: 1fr; } .hu-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .hu-feature-inner { grid-template-columns: 1fr; } .hu-grid { grid-template-columns: 1fr; } }
+.submit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 2.75rem); background: var(--yellow); color: #141200; border-radius: var(--radius); }
+.submit-cta strong { display: block; font-family: "Montserrat", sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(1.4rem, 2.8vw, 2rem); margin-bottom: 0.35rem; }
+.submit-cta p { margin: 0; color: #141200; opacity: 0.8; }
+.submit-cta .btn { font-size: 1.05rem; }
