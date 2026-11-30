@@ -73,7 +73,6 @@ if (pform) {
   const text = pform.querySelector('#p-text');
   const status = pform.querySelector('.prompt-status');
   const submit = pform.querySelector('button[type="submit"]');
-  document.querySelectorAll('.chip-btn').forEach(b => b.addEventListener('click', () => { text.value = b.textContent; text.focus(); }));
   pform.addEventListener('submit', async e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(pform).entries());
