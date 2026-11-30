@@ -8,7 +8,7 @@ Live: https://jacobmonroe2.github.io/we-just-chattin/
 ## Pages
 
 - `clips.html` — most-watched TikToks and Reels with the lightbox player, plus channel links.
-- `events.html` — next event (Attend) and past-event proof cards + Season 2 session list.
+- `events.html` — redirect stub; events live on `chapters/howard.html` (next event, past-event cards, Season 2 session list).
 - `takes.html` + `takes.js` — Pick a side: agree/disagree on real prompts (list in `TAKES`). Votes post into a Google Form and tallies are read from its published CSV (`VOTES` in `takes.js`).
 - `prompt.html` — submit-a-prompt form. Posts into the existing "Submit a Question to We Just Chattin" Google Form (forms.gle/vDZNpmKJJKwaNk2fA), so entries land wherever that form's responses go. Field IDs live in `GFORM` in `site.js`; if the form's questions change, re-read them from the form's viewform page.
 - `about.html` — group photo + mission paragraph (placeholder until the team sends it), founder letter, team.
