@@ -40,7 +40,7 @@ if (root) {
   const tally = id => {
     const c = Object.assign({ yes: 0, no: 0 }, counts[id] || {});
     const m = mine[id];
-    if (m && (!fetchedAt || m.at > fetchedAt - 6 * 60 * 1000)) c[m.vote] += 1;   // not in the published sheet yet
+    if (m && (!fetchedAt || m.at > fetchedAt - 90 * 1000)) c[m.vote] += 1;   // too fresh to be in the sheet yet
     return c;
   };
 
