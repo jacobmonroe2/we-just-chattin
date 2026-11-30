@@ -414,7 +414,7 @@ footer { border-top: 1px solid var(--border); padding: 3rem var(--gutter) 2rem; 
 .page-head .section-lede + .section-lede { margin-top: 0.75rem; }
 .page-head .section-lede a { color: var(--accent); }
 .roles { padding-top: 1rem; }
-.role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
 .role { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
 .role-badge { display: inline-grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; font-family: "Permanent Marker", cursive; font-size: 0.95rem; color: #141200; margin-bottom: 1rem; transform: rotate(-6deg); }
 .role-badge.yellow { background: var(--yellow); }
