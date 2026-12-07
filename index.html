@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
   <header class="nav">
@@ -39,38 +39,14 @@
       <div class="hero-inner">
         <h1>Building <em>community</em> through thought&#8209;provoking <em>conversations.</em></h1>
         <div class="actions center">
-          <a class="btn primary" href="#pick">Vote on a prompt</a>
+          <a class="btn primary" href="takes.html">See the prompts</a>
           <a class="btn ghost" href="clips.html">Watch the clips</a>
         </div>
       </div>
     </section>
 
-    <!-- PICK A SIDE: live vote card, the site's front door -->
-    <section id="pick" class="section takes takes-home">
-      <div class="takes-head">
-        <p class="label">Prompts <span>&middot; our questions and ones from our community. Agree or disagree.</span></p>
-        <a class="small-link" href="takes.html">All prompts &rarr;</a>
-      </div>
-      <article class="take" id="take" aria-live="polite">
-        <header class="take-head">
-          <span class="take-num" id="take-num">#1</span>
-        </header>
-        <p class="take-text" id="take-text"></p>
-        <div class="take-actions">
-          <button type="button" class="vote agree" data-vote="agree">Agree</button>
-          <button type="button" class="vote disagree" data-vote="disagree">Disagree</button>
-        </div>
-        <div class="split" id="split" hidden>
-          <div class="split-bar"><span class="split-yes" id="split-yes"></span></div>
-          <div class="split-nums"><span id="split-y"></span><span id="split-n"></span></div>
-          <p class="split-count" id="split-count"></p>
-        </div>
-      </article>
-      <nav class="take-nav" aria-label="Prompts">
-        <button type="button" class="take-arrow prev" aria-label="Previous prompt">&larr;</button>
-        <div class="take-dots" id="take-dots"></div>
-        <button type="button" class="take-arrow next" aria-label="Next prompt">&rarr;</button>
-      </nav>
+    <!-- SUBMIT: invite a prompt; the prompts themselves live on the Prompts page -->
+    <section id="submit" class="section submit-home">
       <div class="submit-cta">
         <div><strong>Got a question we should ask?</strong></div>
         <a class="btn dark" href="prompt.html">Submit your own prompt</a>
@@ -147,6 +123,5 @@
   </footer>
 
   <script src="site.js?v=22"></script>
-  <script src="takes.js?v=7"></script>
 </body>
 </html>
