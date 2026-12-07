@@ -1,6 +1,14 @@
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Header: deepen the shade once the page has scrolled
+const header = document.querySelector('.nav');
+if (header) {
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
 // Mobile menu
 const btn = document.querySelector('.menu-btn');
 const nav = document.querySelector('.nav nav');
