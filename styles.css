@@ -55,7 +55,15 @@ h3 { font-weight: 800; font-size: 1.15rem; margin: 0 0 0.4em; line-height: 1.2; 
 .nav nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.92rem; }
 .nav nav a:hover, .nav nav a[aria-current] { color: var(--text); }
 .nav-cta { color: var(--accent-ink) !important; background: var(--accent); padding: 0.55rem 1.1rem; border-radius: 999px; font-weight: 600 !important; }
-.menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--text); font-size: 1.1rem; border-radius: 10px; padding: 0.4rem 0.7rem; }
+/* Menu button: three drawn lines that turn into an X when open */
+.menu-btn { display: none; position: relative; width: 48px; height: 48px; padding: 0; background: none; border: 0; color: var(--text); cursor: pointer; }
+.menu-btn span { position: absolute; left: 10px; right: 10px; height: 3px; border-radius: 3px; background: currentColor; transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease; }
+.menu-btn span:nth-child(1) { top: 14px; }
+.menu-btn span:nth-child(2) { top: 22.5px; }
+.menu-btn span:nth-child(3) { top: 31px; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { top: 22.5px; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { top: 22.5px; transform: rotate(-45deg); }
 
 /* ---------- Layout ---------- */
 main > .section, main > .stats, main > .cta-band, main > .logo-strip { max-width: var(--max); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
