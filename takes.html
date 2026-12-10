@@ -3,23 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prompts · We Just Chattin</title>
-  <meta name="description" content="Real prompts from We Just Chattin sessions and the Yard. Agree or disagree, then see how everyone else split.">
+  <title>Prompt of the Day · We Just Chattin</title>
+  <meta name="description" content="Prompt of the Day from We Just Chattin. A new prompt every day: agree or disagree, then see how everyone else split.">
   <meta property="og:title" content="Prompts · We Just Chattin">
   <meta property="og:description" content="What do you think? Agree or disagree, then see the split.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="styles.css?v=70">
 </head>
 <body>
   <header class="nav">
     <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt=""><span>We Just Chattin</span></a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav>
-      <a href="takes.html" aria-current="page">Prompts</a>
-      <a href="clips.html">Clips</a>
+      <a href="takes.html" aria-current="page">Prompt of the Day</a>
       <a href="about.html">About</a>
       <a href="chapters/">University Chapters</a>
       <a href="partnerships.html" class="nav-cta">Partner with us</a>
@@ -27,44 +26,38 @@
   </header>
 
   <main>
-    <section class="section page-head">
-      <p class="label">Prompts</p>
-      <h1 class="display">What do you <em>think?</em></h1>
-      <p class="section-lede">Questions we&rsquo;ve asked, and ones sent in by our community. Agree or disagree, then see how everyone else voted.</p>
-      <div class="takes-tabs" role="tablist" aria-label="Filter prompts">
-        <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-        <button type="button" role="tab" aria-selected="false" data-filter="ours">WJC questions</button>
-        <button type="button" role="tab" aria-selected="false" data-filter="community">From our community</button>
-      </div>
-    </section>
-
-    <section class="section takes">
-      <article class="take" id="take" aria-live="polite">
-        <header class="take-head">
-          <span class="take-num" id="take-num">#1</span>
-        </header>
-        <p class="take-text" id="take-text"></p>
-        <div class="take-actions">
+    <section class="section pod" aria-live="polite">
+      <p class="pod-kicker"><span class="pod-name">Prompt of the Day</span> <span class="pod-num" id="daily-num">#1</span><span class="pod-date" id="daily-date"></span></p>
+      <article class="daily" id="daily">
+        <h1 class="pod-text" id="daily-text"></h1>
+        <p class="daily-by" id="daily-by" hidden></p>
+        <div class="pod-votes">
           <button type="button" class="vote agree" data-vote="agree">Agree</button>
           <button type="button" class="vote disagree" data-vote="disagree">Disagree</button>
         </div>
-        <div class="split" id="split" hidden>
+        <div class="split" id="daily-result" hidden>
           <div class="split-bar"><span class="split-yes" id="split-yes"></span></div>
           <div class="split-nums"><span id="split-y"></span><span id="split-n"></span></div>
+          <p class="daily-verdict" id="daily-verdict"></p>
           <p class="split-count" id="split-count"></p>
+          <div class="pod-after">
+            <div class="daily-stat"><strong id="daily-streak">0</strong><span id="daily-streak-label">day streak</span></div>
+            <div class="daily-stat"><strong id="daily-next">--:--:--</strong><span>until the next prompt</span></div>
+            <div class="daily-share-wrap">
+              <button type="button" class="btn primary" id="daily-share" hidden>Share your result</button>
+              <span class="daily-shared" id="daily-shared" hidden></span>
+            </div>
+          </div>
         </div>
+        <button type="button" class="daily-back" id="daily-back" hidden>&larr; Back to today&rsquo;s prompt</button>
       </article>
-      <nav class="take-nav" aria-label="Prompts">
-        <button type="button" class="take-arrow prev" aria-label="Previous prompt">&larr;</button>
-        <div class="take-dots" id="take-dots"></div>
-        <button type="button" class="take-arrow next" aria-label="Next prompt">&rarr;</button>
-      </nav>
-      <div class="submit-cta">
-        <div><strong>Got a question we should ask?</strong></div>
-        <a class="btn dark" href="prompt.html">Submit your own prompt</a>
-      </div>
+      <p class="pod-submit"><a href="prompt.html">Got a prompt? Submit it &rarr;</a></p>
     </section>
 
+    <section class="section archive" id="archive" hidden>
+      <p class="label">Past prompts</p>
+      <ol class="archive-list" id="archive-list"></ol>
+    </section>
   </main>
 
   <footer>
@@ -75,7 +68,6 @@
       </div>
       <div>
         <p class="foot-h">Explore</p>
-        <a href="clips.html">Clips</a>
           <a href="about.html">About us</a>
         <a href="chapters/">University Chapters</a>
         <a href="prompt.html">Submit a prompt</a>
@@ -89,13 +81,13 @@
       <div>
         <p class="foot-h">Work with us</p>
         <a href="partnerships.html">Partnerships</a>
-        <a href="https://posh.vip/e/walk-n-talk-1" target="_blank" rel="noopener">Events on Posh ↗</a>
+        <a href="https://posh.vip/g/we-just-chattin" target="_blank" rel="noopener">Events on Posh ↗</a>
       </div>
     </div>
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="site.js?v=24"></script>
-  <script src="takes.js?v=7"></script>
+  <script src="site.js?v=28"></script>
+  <script src="takes.js?v=11"></script>
 </body>
 </html>

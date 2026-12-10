@@ -11,15 +11,14 @@
   <link rel="icon" href="../assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=51">
+  <link rel="stylesheet" href="../styles.css?v=70">
 </head>
 <body>
   <header class="nav">
     <a class="brand" href="../index.html"><img src="../assets/logo-mark.png" alt=""><span>We Just Chattin</span></a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav>
-      <a href="../takes.html">Prompts</a>
-      <a href="../clips.html">Clips</a>
+      <a href="../takes.html">Prompt of the Day</a>
       <a href="../about.html">About</a>
       <a href="../chapters/" aria-current="page">University Chapters</a>
       <a href="../partnerships.html" class="nav-cta">Partner with us</a>
@@ -27,58 +26,26 @@
   </header>
 
   <main>
-    <section class="hero short">
-      <div class="wall three" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="auto" poster="../assets/hero/wall-1.jpg"><source src="../assets/hero/wall-1.mp4" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="../assets/hero/wall-3.jpg"><source src="../assets/hero/wall-3.mp4" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="../assets/hero/wall-5.jpg"><source src="../assets/hero/wall-5.mp4" type="video/mp4"></video>
-      </div>
-      <div class="hero-inner">
-        <h1>One brand. <em>Every campus.</em></h1>
-        <p class="lede">We Just Chattin chapters bring our sessions and group conversations to your campus.</p>
-        <div class="actions center">
-          <a class="btn primary" href="#chapters">Find your chapter</a>
-          <a class="btn ghost" href="start.html">Start a chapter</a>
+    <section class="section chap-head">
+      <h1 class="display">University <em>Chapters.</em></h1>
+      <p class="section-lede">Find your chapter, or start one at your school.</p>
+    </section>
+
+    <section id="chapters" class="section chap-list">
+      <a class="chap-feature" href="howard.html">
+        <img src="../assets/events/session-6-oct7.jpg" alt="A packed Founders Library room at a We Just Chattin session at Howard" width="1280" height="1600">
+        <div class="chap-feature-body">
+          <h2>Howard University</h2>
+          <p>Washington, DC</p>
+          <span class="go">Visit the chapter &rarr;</span>
         </div>
-      </div>
-    </section>
+      </a>
 
-    <section id="chapters" class="section">
-      <p class="label">University Chapters <span>&middot; tap a school</span></p>
-      <div class="chapters">
-        <a class="chapter-card" href="howard.html">
-          <img src="../assets/hero/wall-3.jpg" alt="" loading="lazy" width="720" height="1280">
-          <div class="chapter-body">
-            <span class="chip">Active</span>
-            <h2>Howard University</h2>
-            <p>Washington, DC &middot; Sessions, Walk N&rsquo; Talk and every Howard event</p>
-            <span class="go">Visit the chapter →</span>
-          </div>
-        </a>
-        <a class="chapter-card soon" href="start.html">
-          <div class="chapter-body">
-            <span class="chip">Coming soon</span>
-            <h2>Your campus</h2>
-            <p>We&rsquo;re opening new chapters. You bring the people. We bring the name, the playbook and the audience.</p>
-            <span class="go">Start a chapter →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="section">
-      <p class="label">How a chapter works</p>
-      <ol class="steps">
-        <li><div><strong>Same brand, your campus.</strong><p>Every chapter runs under the We Just Chattin name and posts to the main channels. A clip from your campus reaches everyone who follows us.</p></div></li>
-        <li><div><strong>A small team.</strong><p>A chapter lead, a host, and someone on camera and edits. That&rsquo;s enough to run a session every week and film it.</p></div></li>
-        <li><div><strong>Sessions first.</strong><p>New chapters start with the sit-down session. A prompt goes on the screen and the room picks sides. Free and open to anyone.</p></div></li>
-        <li><div><strong>We back you.</strong><p>A playbook, a prompt bank, editing templates, and a page for your chapter on this site.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="cta-band">
-      <p>Want We Just Chattin at your school?</p>
-      <a class="btn primary" href="start.html">Start a chapter</a>
+      <a class="chap-open" href="start.html">
+        <h2>Your campus.</h2>
+        <p>You bring the people. We bring the name, the playbook and the audience.</p>
+        <span class="btn primary">Start a chapter</span>
+      </a>
     </section>
   </main>
 
@@ -90,7 +57,6 @@
       </div>
       <div>
         <p class="foot-h">Explore</p>
-        <a href="../clips.html">Clips</a>
           <a href="../about.html">About us</a>
         <a href="../chapters/">University Chapters</a>
           <a href="../prompt.html">Submit a prompt</a>
@@ -104,12 +70,12 @@
       <div>
         <p class="foot-h">Work with us</p>
         <a href="../partnerships.html">Partnerships</a>
-        <a href="https://posh.vip/e/walk-n-talk-1" target="_blank" rel="noopener">Events on Posh ↗</a>
+        <a href="https://posh.vip/g/we-just-chattin" target="_blank" rel="noopener">Events on Posh ↗</a>
       </div>
     </div>
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="../site.js?v=24"></script>
+  <script src="../site.js?v=28"></script>
 </body>
 </html>

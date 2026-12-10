@@ -76,8 +76,24 @@ const GFORM = {
   action: 'https://docs.google.com/forms/d/e/1FAIpQLSc9SlSyv2TjT7oyOdWRL9bVRzURPA8oCS2pVTiSn0mSEm655A/formResponse',
   fields: { prompt: 'entry.603961555', ideas: 'entry.1909569520' }
 };
+// "john carter" / "John C" / "John C." -> "John C."
+const creditName = raw => {
+  const w = (raw || '').trim().replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!w.length) return '';
+  const first = w[0].charAt(0).toUpperCase() + w[0].slice(1);
+  return w.length > 1 ? first + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.' : first;
+};
 const pform = document.getElementById('prompt-form');
 if (pform) {
+  const creditNote = document.getElementById('p-credit');
+  const showCredit = () => {
+    const c = creditName(pform.name.value), on = pform.show.checked && !!c;
+    creditNote.hidden = !on;
+    creditNote.innerHTML = '';
+    if (on) { creditNote.append('Shows as: '); const b = document.createElement('strong'); b.textContent = 'Submitted by ' + c; creditNote.append(b); }
+  };
+  pform.name.addEventListener('input', showCredit);
+  pform.show.addEventListener('change', showCredit);
   const text = pform.querySelector('#p-text');
   const status = pform.querySelector('.prompt-status');
   const submit = pform.querySelector('button[type="submit"]');
@@ -85,14 +101,18 @@ if (pform) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(pform).entries());
     if (data._gotcha) return;
-    if (!data.prompt || data.prompt.trim().length < 8) { status.className = 'prompt-status err'; status.textContent = 'Give us the whole question first.'; text.focus(); return; }
+    if (!data.prompt || data.prompt.trim().length < 8) { status.className = 'prompt-status err'; status.textContent = 'Write your statement first.'; text.focus(); return; }
     status.className = 'prompt-status'; status.textContent = 'Sending\u2026'; submit.disabled = true;
+    // The Google Form has no name question, so the credit rides along at the top of the ideas field.
+    const name = creditName(data.name), show = data.show === 'yes';
+    const tag = name ? (show ? 'Credit as: ' + name : 'Name (do not show): ' + name) : '';
+    const ideas = (data.ideas || '').trim();
     const body = new URLSearchParams();
     body.set(GFORM.fields.prompt, data.prompt.trim());
-    body.set(GFORM.fields.ideas, (data.ideas || '').trim());
+    body.set(GFORM.fields.ideas, tag + (tag && ideas ? '\n\n' : '') + ideas);
     try {
       await fetch(GFORM.action, { method: 'POST', mode: 'no-cors', body });
-      pform.reset(); status.className = 'prompt-status ok'; status.textContent = 'Got it. If it makes the cut you\u2019ll see it on the Yard.';
+      pform.reset(); showCredit(); status.className = 'prompt-status ok'; status.textContent = 'Got it. If we pick it, you\u2019ll see it as the Prompt of the Day.';
     } catch (err) {
       status.className = 'prompt-status err'; status.textContent = 'That didn\u2019t go through. Try again, or DM it to @wejchattin.';
     }

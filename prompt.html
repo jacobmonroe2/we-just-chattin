@@ -4,22 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Submit a prompt · We Just Chattin</title>
-  <meta name="description" content="Got a question for the Yard? Send We Just Chattin a prompt for the next street interview or session.">
+  <meta name="description" content="Send We Just Chattin a statement. If we pick it, it becomes the Prompt of the Day.">
   <meta property="og:title" content="Submit a prompt · We Just Chattin">
-  <meta property="og:description" content="Got a question for the Yard? Send us a prompt.">
+  <meta property="og:description" content="Submit a statement for We Just Chattin. If we pick it, it could be the Prompt of the Day.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="styles.css?v=70">
 </head>
 <body>
   <header class="nav">
     <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt=""><span>We Just Chattin</span></a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav>
-      <a href="takes.html">Prompts</a>
-      <a href="clips.html">Clips</a>
+      <a href="takes.html">Prompt of the Day</a>
       <a href="about.html">About</a>
       <a href="chapters/">University Chapters</a>
       <a href="partnerships.html" class="nav-cta">Partner with us</a>
@@ -28,26 +27,20 @@
 
   <main>
     <section class="section page-head">
-      <p class="label">Submit a prompt</p>
-      <h1 class="display">Got a question for the <em>Yard?</em></h1>
-      <p class="section-lede">Send us a question. If it&rsquo;s good, we&rsquo;ll ask it on the Yard or put it on the screen at the next session.</p>
+      <h1 class="display">Submit a <em>prompt.</em></h1>
+      <p class="section-lede">Send us a statement people can agree or disagree with. If we pick it, it could be the Prompt of the Day.</p>
     </section>
 
-    <section class="section prompt">
-      <div class="prompt-side">
-        <p class="label">What works</p>
-        <ul class="checks">
-          <li>One sentence. Something people will disagree on.</li>
-          <li>Specific is better. &ldquo;Should Black athletes go to HBCUs?&rdquo; beats &ldquo;thoughts on sports?&rdquo;</li>
-          <li>Don&rsquo;t target a specific person.</li>
-        </ul>
-      </div>
-
+    <section class="section prompt prompt-solo">
       <form id="prompt-form" class="prompt-form" novalidate>
-        <label for="p-text">Your question or prompt <span class="req">required</span></label>
-        <textarea id="p-text" name="prompt" rows="4" maxlength="500" required placeholder="Should Black parents put their kids in white schools?"></textarea>
-        <label for="p-ideas">Feedback or ideas for us <span>optional</span></label>
-        <textarea id="p-ideas" name="ideas" rows="2" maxlength="500" placeholder="A place we should film, a guest, a format&hellip;"></textarea>
+        <label for="p-text">Your statement</label>
+        <textarea id="p-text" name="prompt" rows="4" maxlength="500" required placeholder="Example: Marriage is outdated."></textarea>
+        <label for="p-name">Your name <span>optional</span></label>
+        <input type="text" id="p-name" name="name" maxlength="60" autocomplete="name" placeholder="First name, last initial">
+        <label class="prompt-check"><input type="checkbox" id="p-show" name="show" value="yes"> If you post my statement, credit me by name</label>
+        <p class="prompt-credit" id="p-credit" hidden></p>
+        <label for="p-ideas">Feedback <span>optional</span></label>
+        <textarea id="p-ideas" name="ideas" rows="2" maxlength="500" placeholder="Ideas for us"></textarea>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn primary" type="submit">Send it</button>
         <p class="prompt-status" role="status" aria-live="polite"></p>
@@ -64,7 +57,6 @@
       </div>
       <div>
         <p class="foot-h">Explore</p>
-        <a href="clips.html">Clips</a>
           <a href="about.html">About us</a>
         <a href="chapters/">University Chapters</a>
         <a href="prompt.html" aria-current="page">Submit a prompt</a>
@@ -78,12 +70,12 @@
       <div>
         <p class="foot-h">Work with us</p>
         <a href="partnerships.html">Partnerships</a>
-        <a href="https://posh.vip/e/walk-n-talk-1" target="_blank" rel="noopener">Events on Posh ↗</a>
+        <a href="https://posh.vip/g/we-just-chattin" target="_blank" rel="noopener">Events on Posh ↗</a>
       </div>
     </div>
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="site.js?v=24"></script>
+  <script src="site.js?v=28"></script>
 </body>
 </html>

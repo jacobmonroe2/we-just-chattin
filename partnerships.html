@@ -4,20 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Partnerships · We Just Chattin</title>
-  <meta name="description" content="Partner with We Just Chattin: 29M+ views across TikTok and Instagram, 25K+ followers, and free community events across the DMV.">
+  <meta name="description" content="Partner with We Just Chattin: 36M+ views across TikTok and Instagram, 25K+ followers, and free community events across the DMV.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="styles.css?v=70">
 </head>
 <body>
   <header class="nav">
     <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt=""><span>We Just Chattin</span></a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav>
-      <a href="takes.html">Prompts</a>
-      <a href="clips.html">Clips</a>
+      <a href="takes.html">Prompt of the Day</a>
       <a href="about.html">About</a>
       <a href="chapters/">University Chapters</a>
       <a href="partnerships.html" class="nav-cta" aria-current="page">Partner with us</a>
@@ -25,69 +24,75 @@
   </header>
 
   <main>
-    <section class="hero short">
-      <div class="wall three" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-2.jpg"><source src="assets/hero/wall-2.mp4" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-4.jpg"><source src="assets/hero/wall-4.mp4" type="video/mp4"></video>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/wall-5.jpg"><source src="assets/hero/wall-5.mp4" type="video/mp4"></video>
+    <!-- HERO: photo collage -->
+    <section class="pt-hero">
+      <div class="pt-collage" aria-hidden="true">
+        <img src="assets/hero/wall-2.jpg" alt="">
+        <img src="assets/events/session-6-oct7.jpg" alt="">
+        <img src="assets/hero/wall-4.jpg" alt="">
+        <img src="assets/events/circle-point.jpg" alt="">
+        <img src="assets/hero/wall-5.jpg" alt="">
+        <img src="assets/events/founders-mingle.jpg" alt="">
       </div>
-      <div class="hero-inner">
+      <div class="pt-hero-inner">
+        <img class="pt-hero-logo" src="assets/logo-mark.png" alt="We Just Chattin">
         <h1>Let&rsquo;s build <em>community</em> together.</h1>
-        <p class="lede">People share our conversations. Here are the numbers.</p>
         <div class="actions center">
-          <a class="btn primary" href="mailto:hello@wejustchattin.com?subject=Partnership%20inquiry">Start a conversation</a>
-          <a class="btn ghost" href="#offer">What we offer</a>
+          <a class="btn primary" href="#contact">Partner with us</a>
+          <a class="btn ghost" href="#formats">See what we make</a>
         </div>
       </div>
     </section>
 
-    <!-- PARTNER STRIP (Rox-style) -->
-    <section class="logo-strip" aria-label="Past partners">
-      <p class="strip-label">Recent sponsors</p>
-      <ul>
-        <li><img src="assets/partners/buttah-skin.png" alt="Buttah Skin"></li>
-        <li><img src="assets/partners/capital-city.png" alt="Capital City Mambo Sauce"></li>
-      </ul>
-    </section>
-
-    <!-- METRICS (real, pulled Nov 15 2026; Instagram from the WJC Instagram Reels Tracker sheet: 15.3M reels + 2.7M posts/carousels) -->
-    <section class="section">
-      <p class="label">By the numbers · public, November 2026</p>
-      <div class="stats big">
-        <div class="stat"><strong>11.5M+</strong><span>TikTok views</span></div>
-        <div class="stat"><strong>18M+</strong><span>Instagram views: 15M+ across 187 reels, 2.7M on posts and carousels</span></div>
-        <div class="stat"><strong>1.7M</strong><span>TikTok likes</span></div>
-        <div class="stat"><strong>25K+</strong><span>followers across TikTok, Instagram and YouTube</span></div>
+    <!-- FORMATS: show-style cards -->
+    <section id="formats" class="section pt-formats">
+      <h2 class="pt-h">What we make</h2>
+      <div class="pt-cards">
+        <a class="pt-card" href="https://www.tiktok.com/@wejchattin" target="_blank" rel="noopener">
+          <img src="assets/hero/wall-3.jpg" alt="" loading="lazy">
+          <div class="pt-card-body"><h3>Street interviews</h3><p>One statement. Real reactions on camera.</p><span>Watch &#8599;</span></div>
+        </a>
+        <a class="pt-card" href="chapters/howard.html">
+          <img src="assets/events/session-6-oct7.jpg" alt="" loading="lazy">
+          <div class="pt-card-body"><h3>Weekly sessions</h3><p>A packed room picks sides and talks it out.</p><span>See the chapter &rarr;</span></div>
+        </a>
+        <a class="pt-card" href="https://www.instagram.com/reel/DdhtQbxNPCv/" target="_blank" rel="noopener">
+          <img src="assets/events/walk-n-talk-sep16.jpg" alt="" loading="lazy">
+          <div class="pt-card-body"><h3>Walk N&rsquo; Talk</h3><p>300 strangers walked the National Mall together.</p><span>Watch the recap &#8599;</span></div>
+        </a>
+        <a class="pt-card pt-card-yellow" href="takes.html">
+          <div class="pt-card-body"><h3>Prompt of the Day</h3><p>A new statement every day. Agree or disagree, then see the split.</p><span>Vote today &rarr;</span></div>
+        </a>
       </div>
     </section>
 
-    <!-- AUDIENCE -->
-    <section class="section">
-      <p class="label">Audience</p>
-      <div class="audience">
-        <div><strong>DMV</strong><span>DC, Maryland and Virginia. Campus-first.</span></div>
-        <div><strong>College + early career</strong><span>Students and young professionals</span></div>
-        <div><strong>20+ events</strong><span>Community events hosted</span></div>
-        <div><strong>Weekly</strong><span>New videos on TikTok and Instagram</span></div>
+    <!-- STATS (Dec 9 2026: TikTok views summed from all 154 videos = 15.7M; Instagram reel views summed from all 255 reels = 18.3M, plus 2.7M posts/carousels from the WJC Instagram Reels Tracker sheet as of Nov 18) -->
+    <section class="pt-stats">
+      <div class="pt-stats-inner">
+        <div class="pt-stat"><strong>36M+</strong><span>Views</span><p>Across TikTok and Instagram</p></div>
+        <div class="pt-stat"><strong>1.8M</strong><span>TikTok likes</span><p>On 150+ videos</p></div>
+        <div class="pt-stat"><strong>25K+</strong><span>Followers</span><p>TikTok, Instagram and YouTube</p></div>
+        <div class="pt-stat"><strong>20+</strong><span>Events</span><p>Free, in person, in the DMV</p></div>
       </div>
+      <p class="pt-audience">Campus-first. College students and young professionals in DC, Maryland and Virginia.</p>
     </section>
 
-    <!-- OFFERINGS -->
+    <!-- WAYS TO PARTNER -->
     <section id="offer" class="section">
-      <p class="label">What we offer</p>
-      <ol class="steps">
-        <li><div><h3>Custom episode</h3><p>A conversation built around a question your brand cares about. You pick the topic. We bring the people and the cameras.</p></div></li>
-        <li><div><h3>Event sponsorship</h3><p>Put your name on a Walk N&rsquo; Talk or a session. Signage, samples, a speaking slot, and recap content on every channel.</p></div></li>
-        <li><div><h3>Product integration</h3><p>Your product in our guests&rsquo; hands, on camera, as part of the conversation instead of an ad break.</p></div></li>
-        <li><div><h3>Social shoutouts</h3><p>Short posts on TikTok and Instagram. Priced per post or as a package.</p></div></li>
-        <li><div><h3>Campus &amp; community activations</h3><p>Pop-up chats, panels and workshops with your organization. Works for schools, nonprofits and local brands.</p></div></li>
-      </ol>
+      <h2 class="pt-h">Ways to partner</h2>
+      <div class="pt-offers">
+        <div class="pt-offer"><span>01</span><h3>Custom episode</h3><p>A conversation built around a topic your brand cares about.</p></div>
+        <div class="pt-offer"><span>02</span><h3>Event sponsorship</h3><p>Your name on a session or Walk N&rsquo; Talk, plus recap content.</p></div>
+        <div class="pt-offer"><span>03</span><h3>Product integration</h3><p>Your product in our guests&rsquo; hands, as part of the conversation.</p></div>
+        <div class="pt-offer"><span>04</span><h3>Social posts</h3><p>Short posts on TikTok and Instagram, per post or as a package.</p></div>
+        <div class="pt-offer"><span>05</span><h3>Campus activations</h3><p>Pop-up chats, panels and workshops with your organization.</p></div>
+      </div>
     </section>
 
-    <!-- PAST WORK -->
+    <!-- PAST PARTNERS -->
     <section class="section">
-      <p class="label">Recent sponsors</p>
-            <div class="cases">
+      <h2 class="pt-h">Past partners</h2>
+      <div class="cases">
         <article class="case">
           <video class="case-video" controls playsinline preload="metadata" poster="assets/partners/buttah.jpg" src="assets/partners/buttah.mp4"></video>
           <div class="body">
@@ -97,9 +102,8 @@
           </div>
         </article>
         <article class="case">
-          <video class="case-video" controls playsinline preload="metadata" poster="assets/partners/capital-city.jpg" src="assets/partners/capital-city.mp4"></video>
+          <div class="case-logo-panel"><img src="assets/partners/capital-city.png" alt="Capital City Mambo Sauce"></div>
           <div class="body">
-            <img class="case-logo" src="assets/partners/capital-city.png" alt="Capital City Mambo Sauce">
             <h3>Homecoming activation</h3>
             <p>Howard homecoming with Capital City Mambo Sauce: bottles in hand, we quizzed the yard on its DC knowledge, from the flag to the HBCUs to the chant.</p>
           </div>
@@ -107,10 +111,15 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section contact-big">
-            <p class="section-lede center">Tell us what you&rsquo;re trying to reach and we&rsquo;ll come back with a plan.</p>
-      <a class="mail" href="mailto:hello@wejustchattin.com">hello@wejustchattin.com ↗</a>
+    <!-- LET'S TALK -->
+    <section id="contact" class="pt-talk">
+      <img src="assets/events/handshake.jpg" alt="Two students shake hands and smile at a We Just Chattin event" loading="lazy">
+      <div class="pt-talk-body">
+        <h2>Let&rsquo;s talk.</h2>
+        <p>Tell us who you want to reach. We&rsquo;ll come back with a plan.</p>
+        <a class="btn dark" href="mailto:wejchattin@gmail.com?subject=Partnership%20inquiry">Email us</a>
+        <a class="pt-mail" href="mailto:wejchattin@gmail.com">wejchattin@gmail.com</a>
+      </div>
     </section>
   </main>
 
@@ -122,10 +131,9 @@
       </div>
       <div>
         <p class="foot-h">Explore</p>
-        <a href="clips.html">Clips</a>
           <a href="about.html">About us</a>
         <a href="chapters/">University Chapters</a>
-        <a href="takes.html">Prompts</a>
+        <a href="takes.html">Prompt of the Day</a>
         <a href="prompt.html">Submit a prompt</a>
       </div>
       <div>
@@ -137,12 +145,12 @@
       <div>
         <p class="foot-h">Work with us</p>
         <a href="partnerships.html">Partnerships</a>
-        <a href="https://posh.vip/e/walk-n-talk-1" target="_blank" rel="noopener">Events on Posh ↗</a>
+        <a href="https://posh.vip/g/we-just-chattin" target="_blank" rel="noopener">Events on Posh ↗</a>
       </div>
     </div>
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="site.js?v=24"></script>
+  <script src="site.js?v=28"></script>
 </body>
 </html>
