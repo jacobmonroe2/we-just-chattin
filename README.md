@@ -3,7 +3,7 @@
 Website for **We Just Chattin**: building community through thought-provoking conversations.
 Built for sponsors and potential attendees. Plain HTML, CSS and a little JS. No build step.
 
-Live: https://jacobmonroe2.github.io/we-just-chattin/
+Live: https://wejchattin.com (domain registered with Cloudflare; DNS points at GitHub Pages, and `CNAME` in this repo holds the domain, so don't delete it)
 
 ## Pages
 
