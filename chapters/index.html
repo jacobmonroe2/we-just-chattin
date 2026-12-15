@@ -10,8 +10,8 @@
   <meta property="og:image" content="../assets/logo.png">
   <link rel="icon" href="../assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=94">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=106">
 </head>
 <body>
   <header class="nav">
@@ -25,26 +25,35 @@
     </nav>
   </header>
 
-  <main>
-    <section class="section chap-head">
-      <h1 class="display">University <em>Chapters.</em></h1>
-      <p class="section-lede">Find your chapter, or start one at your school.</p>
+  <main class="ch">
+    <section class="ch-intro">
+      <h1>University Chapters</h1>
+      <p class="ch-intro-sub">Students running We Just Chattin on their own campus.</p>
+      <div class="ch-links">
+        <a href="#howard">Find your chapter</a>
+        <a href="start.html">Start a chapter</a>
+      </div>
     </section>
 
-    <section id="chapters" class="section chap-list">
-      <a class="chap-feature" href="howard.html">
+    <section class="ch-tiles">
+      <a class="ch-tile ch-tile-photo ch-tile-wide" id="howard" href="howard.html" data-reveal>
         <img src="../assets/events/session-6-oct7.jpg" alt="A packed Founders Library room at a We Just Chattin session at Howard" width="1280" height="1600">
-        <div class="chap-feature-body">
-          <h2>Howard University</h2>
-          <p>Washington, DC</p>
-          <span class="go">Visit the chapter &rarr;</span>
-        </div>
+        <span class="ch-tile-text">
+          <span class="ch-eyebrow">Washington, DC</span>
+          <span class="ch-tile-h">Howard University</span>
+          <span class="ch-tile-p">Every Wednesday at 7 PM.</span>
+          <span class="ch-pills"><span class="ch-pill">Visit the chapter</span></span>
+        </span>
       </a>
 
-      <a class="chap-open" href="start.html">
-        <h2>Your campus.</h2>
-        <p>You bring the people. We bring the name, the playbook and the audience.</p>
-        <span class="btn primary">Start a chapter</span>
+      <a class="ch-tile ch-tile-yellow ch-tile-wide" href="start.html" data-reveal>
+        <span class="ch-tile-text">
+          <span class="ch-tile-h">Your campus is next.</span>
+          <span class="ch-tile-p">Start a chapter at your school.</span>
+          <span class="ch-pills"><span class="ch-pill ch-pill-dark">Start a chapter</span></span>
+        </span>
+        <svg class="ch-spark ch-spark-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <svg class="ch-spark ch-spark-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       </a>
     </section>
   </main>
