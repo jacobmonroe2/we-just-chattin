@@ -18,6 +18,9 @@ const VOTES = {
 // "Heard in the room": one real line from each side, after people vote. Leave it out until you have real quotes.
 // When the list runs out it starts again from the top, so keep adding to the end.
 // Every id must be unique and never change, because votes are counted by id.
+// After adding or editing prompts, run `python3 scripts/share-cards.py` so each one gets its own
+// share link (p/<id>.html) with a preview image showing the prompt. Until then, sharing that
+// prompt falls back to a plain link to takes.html.
 const LAUNCH = '2026-12-09';
 const TAKES = [
   { id: 'liberation',   text: 'Black Americans are further from liberation today than during slavery.', where: 'Asked at Session 6' },
@@ -125,22 +128,24 @@ const POD = (() => {
     setTimeout(() => { const i = waiting.indexOf(f); if (i > -1) { waiting.splice(i, 1); f(); } }, ms);
   };
 
-  const shareText = n => {
-    const t = takeFor(n), m = mine[t.id], p = pct(t.id), s = streak(), blocks = Math.round(p.agree / 10);
-    let sc = scoreFor(t.id); if (sc && sc.unscored) sc = null;
-    return 'We Just Chattin · Prompt of the Day #' + n + '\n“' + t.text + '”\n'
-      + (m.vote === 'agree' ? 'I agreed' : 'I disagreed')
-      + '\n' + (sc ? 'Read the room: guessed ' + sc.guess + '%, ' + (sc.done ? 'final ' : 'so far ') + sc.actual + '% ' + sc.tier.icon + ' off by ' + sc.diff + (sc.done ? ' · +' + sc.pts + ' pts' : '') + '\n' : '')
-      + '🟨'.repeat(blocks) + '⬛'.repeat(10 - blocks) + ' ' + p.agree + '% agree\n'
-      + (s > 1 ? '🔥 ' + s + '-day streak\n' : '')
-      + pageUrl();
+  // Sharing sends just a link. Each prompt has its own page, p/<id>.html, whose preview image
+  // shows that prompt (made by scripts/share-cards.py). If a prompt has no card yet, the link
+  // falls back to takes.html. The check runs ahead of time so the tap can open the share sheet
+  // straight away (iPhones refuse a share sheet that opens after a network wait).
+  const pageUrl = () => new URL('takes.html', location.href).href.split(/[?#]/)[0];
+  const cardUrl = id => new URL('p/' + id + '.html', location.href).href.split(/[?#]/)[0];
+  const hasCard = {};
+  const checkCard = n => {
+    const id = takeFor(n).id; if (id in hasCard) return;
+    hasCard[id] = true;
+    fetch(cardUrl(id), { method: 'HEAD' }).then(r => { hasCard[id] = r.ok; }).catch(() => {});
   };
-  const pageUrl = () => new URL('takes.html', location.href).href.split('?')[0];
-  const send = async (text, note) => {
+  const shareUrl = n => { const id = takeFor(n).id; return hasCard[id] === false ? pageUrl() : cardUrl(id); };
+  const send = async (url, note) => {
     try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; }
-      await navigator.clipboard.writeText(text);
-      if (note) { note.textContent = 'Copied. Paste it anywhere.'; note.hidden = false; setTimeout(() => { note.hidden = true; }, 2500); }
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ url }); return; }
+      await navigator.clipboard.writeText(url);
+      if (note) { note.textContent = 'Link copied. Paste it anywhere.'; note.hidden = false; setTimeout(() => { note.hidden = true; }, 2500); }
     } catch (e) {}
   };
 
@@ -194,7 +199,7 @@ const POD = (() => {
   };
 
   return { todayN, pretty, short, takeFor, mine: () => mine, pct, myShare, streak, votedToday, nextMilestone,
-           vote, secondsLeft, clock, hm, loadCounts, whenCounts, MILESTONES, setGuess, needsGuess, finalize, scoreFor, rank, yesterday, onCounts: f => listeners.push(f), shareText, send, countUp };
+           vote, secondsLeft, clock, hm, loadCounts, whenCounts, MILESTONES, setGuess, needsGuess, finalize, scoreFor, rank, yesterday, onCounts: f => listeners.push(f), checkCard, shareUrl, send, countUp };
 })();
 
 // ---- Home page: today's prompt with the vote right there -------------------------------------
@@ -262,6 +267,16 @@ if (card) {
   let showing = POD.todayN();
   let reveal = location.hash === '#reveal';
   if (reveal) history.replaceState(null, '', location.pathname);
+
+  // Arriving from a shared link (p/<id>.html): #p=<id> opens that prompt (its most recent day so
+  // far), and &v=agree or &v=disagree casts the vote they tapped on the share page.
+  const fromLink = new URLSearchParams(location.hash.slice(1));
+  if (fromLink.get('p')) {
+    const id = fromLink.get('p'), v = fromLink.get('v'), today = POD.todayN();
+    for (let n = today; n >= 1 && n > today - TAKES.length; n--) if (POD.takeFor(n).id === id) { showing = n; break; }
+    if (POD.takeFor(showing).id === id && (v === 'agree' || v === 'disagree') && POD.vote(showing, v) && showing !== today) reveal = true;
+    history.replaceState(null, '', location.pathname);
+  }
   const credit = t => t.by ? 'Submitted by ' + t.by : '';
 
   // Guess slider
@@ -271,6 +286,7 @@ if (card) {
 
   const render = () => {
     const today = POD.todayN(), n = showing, t = POD.takeFor(n), m = POD.mine()[t.id];
+    POD.checkCard(n);
     $('daily-num').textContent = '#' + n;
     $('daily-date').textContent = POD.pretty(n);
     $('daily-text').textContent = t.text;
@@ -391,7 +407,7 @@ if (card) {
     buzz([20, 40, 20]); reveal = true; render.guessShown = false; render();
   });
   $('daily-back').addEventListener('click', () => { showing = POD.todayN(); render(); });
-  $('daily-share').addEventListener('click', () => POD.send(POD.shareText(showing), $('daily-shared')));
+  $('daily-share').addEventListener('click', () => POD.send(POD.shareUrl(showing), $('daily-shared')));
 
   // A streak milestone (3, 7, 14, 30...) gets confetti and a shout-out, once per milestone
   const celebrate = () => {

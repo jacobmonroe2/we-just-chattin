@@ -580,6 +580,7 @@ input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type
 .pod .daily-by { margin: -1.5rem 0 2.25rem; transform: none; }
 .pod-votes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; width: 100%; max-width: 520px; }
 .pod .vote { height: 64px; font-size: 1.1rem; border-radius: 999px; border-width: 2px; }
+.pod a.vote { display: grid; place-items: center; text-decoration: none; }  /* share pages p/<id>.html */
 .pod .vote.agree:hover:not([disabled]) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .pod .split { width: 100%; max-width: 520px; margin-top: 2rem; text-align: left; }
 .pod .daily-verdict { text-align: center; font-size: 1.15rem; margin-top: 1.25rem; }

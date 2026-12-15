@@ -19,6 +19,17 @@ Live: https://wejchattin.com (domain registered with Cloudflare; DNS points at G
 - `partnerships.html` — metrics, audience, offerings, past work, contact
 - `styles.css` · `site.js` (mobile menu, lazy clip playback, tap-for-sound)
 
+
+## Share links for Prompt of the Day
+
+The Share button sends just a link, `wejchattin.com/p/<id>.html`. Its preview image (in iMessage,
+Instagram DMs, etc.) shows that prompt with Agree and Disagree, and tapping Agree or Disagree on
+the page opens the prompt on `takes.html` and casts the vote. The pages in `p/` and the images in
+`assets/og/p/` are made by a script. After adding or editing prompts in `takes.js`, run:
+
+    python3 scripts/share-cards.py
+
+It needs Google Chrome. Commit the new files in `p/` and `assets/og/p/` along with `takes.js`.
 ## Assets
 
 - `assets/logo.png` — WJC logo (transparent)
