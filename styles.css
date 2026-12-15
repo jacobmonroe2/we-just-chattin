@@ -1299,3 +1299,8 @@ footer { border-top: 0; padding-top: 2rem; }
 .hw-nums { grid-template-columns: 1fr; }
 .hw-card-collab { box-shadow: 0 0 0 3px var(--accent); }
 .hw-hero .hw-hero-p { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 600; }
+/* Prompt of the Day page: same Nunito type as the home pop-up */
+.pod-page, .pod-page * { font-family: "Nunito", "Montserrat", system-ui, sans-serif; }
+.pod-page .pod-text { font-weight: 900; letter-spacing: -0.03em; }
+.pod-page h1, .pod-page h2, .pod-page h3 { font-weight: 900; letter-spacing: -0.03em; }
+.pod-page button, .pod-page .btn, .pod-page .vote { font-weight: 800; }
