@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=90">
+  <link rel="stylesheet" href="styles.css?v=94">
 </head>
 <body>
   <header class="nav">
@@ -32,7 +32,7 @@
         <h1 class="fx-display">Your brand,<br>in the conversation<br><span>everyone stops to watch.</span></h1>
         <p class="bx-sub">We build brands into our viral content formats and campus events that young people actually watch and show up to.</p>
         <div class="fx-btns">
-          <a class="fx-btn" href="#contact">Book a call &rarr;</a>
+          <a class="fx-btn" href="#contact" data-book>Book a call &rarr;</a>
           <a class="fx-btn fx-btn-ghost" href="#work">See the work</a>
         </div>
       </div>
@@ -87,21 +87,10 @@
             </dl>
           </div>
         </article>
-        <article class="fx-card fx-case" data-reveal>
-          <div class="fx-phone fx-phone-brand">
-            <img src="assets/partners/capital-city.png" alt="Capital City Mambo Sauce">
-            <span class="fx-phone-tag fx-mono">WJC</span>
-          </div>
-          <div class="fx-case-body">
-            <p class="fx-mono fx-accent">Branded content</p>
-            <h3>Capital City &times; We Just Chattin</h3>
-            <p>Mambo Sauce in hand at Howard homecoming while we quizzed the yard on DC. A local brand in front of students on the biggest weekend of the year.</p>
-            <dl class="fx-meta">
-              <div><dt class="fx-mono">Format</dt><dd>Homecoming street quiz</dd></div>
-              <div><dt class="fx-mono">Where</dt><dd>Howard homecoming</dd></div>
-            </dl>
-          </div>
-        </article>
+      </div>
+      <div class="fx-also" data-reveal>
+        <p class="fx-mono">Also worked with</p>
+        <img src="assets/partners/capital-city.png" alt="Capital City Mambo Sauce">
       </div>
     </section>
 
@@ -157,7 +146,7 @@
         <p>Tell us who you want to reach. We&rsquo;ll come back with a plan.</p>
         <div class="pt-talk-btns">
           <!-- BOOK A CALL: swap this href for the Google Calendar booking page or Calendly link when it exists -->
-          <a class="fx-btn fx-btn-dark" id="book-call" href="mailto:wejchattin@gmail.com?subject=Book%20a%20call%20with%20We%20Just%20Chattin&amp;body=Who%20we%20are%3A%0AWhat%20we%20want%20to%20do%3A%0AA%20few%20times%20that%20work%3A">Book a call &rarr;</a>
+          <a class="fx-btn fx-btn-dark" id="book-call" data-book href="mailto:wejchattin@gmail.com?subject=Book%20a%20call%20with%20We%20Just%20Chattin&amp;body=Who%20we%20are%3A%0AWhat%20we%20want%20to%20do%3A%0AA%20few%20times%20that%20work%3A">Book a call &rarr;</a>
           <a class="pt-email-btn" href="mailto:wejchattin@gmail.com?subject=Partnership%20inquiry">Or email us</a>
         </div>
         <a class="pt-mail" href="mailto:wejchattin@gmail.com">wejchattin@gmail.com</a>
@@ -165,7 +154,29 @@
     </section>
   </main>
 
-  <a class="bx-float fx-btn" id="bx-float" href="#contact">Book a call &rarr;</a>
+  <a class="bx-float fx-btn" id="bx-float" href="#contact" data-book>Book a call &rarr;</a>
+
+  <!-- BOOK A CALL dialog: two choices. Put the Google Calendar appointment page (or Calendly) URL in
+       BOOKING_URL in the script below. Until it's set, the "Book a call" choice stays hidden. -->
+  <dialog class="book-dlg" id="book-dlg" aria-labelledby="book-dlg-h">
+    <button type="button" class="book-x" data-close aria-label="Close">&times;</button>
+    <p class="fx-mono fx-accent">Partner with us</p>
+    <h2 class="fx-h2" id="book-dlg-h">Let&rsquo;s talk.</h2>
+    <div class="book-choices">
+      <a class="book-choice" id="book-call-link" href="#" target="_blank" rel="noopener" hidden>
+        <span class="fx-mono">01</span>
+        <strong>Book a call</strong>
+        <span class="book-choice-sub">Pick a time for a quick video call.</span>
+        <span class="book-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="book-choice" href="mailto:wejchattin@gmail.com?subject=Partnership%20with%20We%20Just%20Chattin">
+        <span class="fx-mono" id="book-email-n">02</span>
+        <strong>Email us</strong>
+        <span class="book-choice-sub">wejchattin@gmail.com</span>
+        <span class="book-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </dialog>
 
   <footer>
     <div class="foot-grid">
@@ -210,6 +221,20 @@
     document.querySelectorAll('.fx-flip').forEach(function (b) {
       b.addEventListener('click', function () { b.classList.toggle('is-flipped'); });
     });
+    // Book a call dialog: "Book a call" (booking page) or "Email us"
+    (function () {
+      var BOOKING_URL = ''; // paste the Google Calendar appointment link or Calendly link here
+      var dlg = document.getElementById('book-dlg');
+      if (!dlg || !dlg.showModal) return; // old browsers: buttons fall back to their links
+      var call = document.getElementById('book-call-link');
+      if (BOOKING_URL) { call.href = BOOKING_URL; call.hidden = false; }
+      else { document.getElementById('book-email-n').textContent = '01'; }
+      document.querySelectorAll('[data-book]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+      });
+      dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    })();
   </script>
 </body>
 </html>
