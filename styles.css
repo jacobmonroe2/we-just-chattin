@@ -1296,3 +1296,6 @@ footer { border-top: 0; padding-top: 2rem; }
 /* label matches the "New prompt in" line: plain Nunito, bold number */
 .home-pod .hp-top { font-size: 0.8rem; font-weight: 600; letter-spacing: 0; }
 .home-pod .hp-top b { font-family: "Nunito", sans-serif; font-weight: 900; font-size: 0.8rem; margin-left: 0.15rem; }
+.hw-nums { grid-template-columns: 1fr; }
+.hw-card-collab { box-shadow: 0 0 0 3px var(--accent); }
+.hw-hero .hw-hero-p { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 600; }
