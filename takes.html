@@ -10,8 +10,8 @@
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=90">
 </head>
 <body>
   <header class="nav">
@@ -28,6 +28,7 @@
   <main>
     <section class="section pod" aria-live="polite">
       <p class="pod-kicker"><span class="pod-name">Prompt of the Day</span> <span class="pod-num" id="daily-num">#1</span><span class="pod-date" id="daily-date"></span></p>
+      <a class="pod-yday" id="daily-yday" href="#" hidden></a>
       <article class="daily" id="daily">
         <h1 class="pod-text" id="daily-text"></h1>
         <p class="daily-by" id="daily-by" hidden></p>
@@ -35,18 +36,46 @@
           <button type="button" class="vote agree" data-vote="agree">Agree</button>
           <button type="button" class="vote disagree" data-vote="disagree">Disagree</button>
         </div>
+        <div class="pod-guess" id="daily-guess" hidden>
+          <p class="guess-kicker">Now read the room</p>
+          <p class="guess-q">What % of people <b>agree</b>?</p>
+          <output class="guess-out" id="guess-out" for="guess-range">50%</output>
+          <input type="range" id="guess-range" min="0" max="100" step="1" value="50" aria-label="Your guess: what percent of people agree">
+          <div class="guess-ends"><span>0%</span><span>100%</span></div>
+          <button type="button" class="btn primary" id="guess-lock">Lock it in</button>
+        </div>
         <div class="split" id="daily-result" hidden>
+          <p class="pod-verdict"><span class="daily-verdict" id="daily-verdict"></span></p>
           <div class="split-bar"><span class="split-yes" id="split-yes"></span></div>
           <div class="split-nums"><span id="split-y"></span><span id="split-n"></span></div>
-          <p class="daily-verdict" id="daily-verdict"></p>
           <p class="split-count" id="split-count"></p>
-          <div class="pod-after">
-            <div class="daily-stat"><strong id="daily-streak">0</strong><span id="daily-streak-label">day streak</span></div>
-            <div class="daily-stat"><strong id="daily-next">--:--:--</strong><span>until the next prompt</span></div>
-            <div class="daily-share-wrap">
-              <button type="button" class="btn primary" id="daily-share" hidden>Share your result</button>
-              <span class="daily-shared" id="daily-shared" hidden></span>
+          <div class="pod-score" id="daily-score" hidden>
+            <div class="score-row">
+              <div><span>Your guess</span><strong id="score-guess">–</strong></div>
+              <div><span id="score-actual-label">So far</span><strong id="score-actual">–</strong></div>
+              <div><span>Off by</span><strong id="score-diff">–</strong></div>
             </div>
+            <p class="score-line" id="score-line"></p>
+          </div>
+          <a class="pod-watch" id="daily-watch" href="#" target="_blank" rel="noopener" hidden>See what people said on camera &#8599;</a>
+          <div class="pod-sides" id="daily-sides" hidden>
+            <p class="sides-from" id="sides-from">Heard in the room</p>
+            <div class="sides-grid">
+              <blockquote class="side side-agree"><span>Agree</span><p id="side-agree"></p></blockquote>
+              <blockquote class="side side-disagree"><span>Disagree</span><p id="side-disagree"></p></blockquote>
+            </div>
+          </div>
+          <div class="pod-stats">
+            <div class="pod-type pod-rank" id="daily-rank"><span>Your rank</span><strong id="rank-name"></strong><div class="rank-bar"><i id="rank-fill"></i></div><small id="rank-line"></small></div>
+          </div>
+          <div class="pod-share">
+            <button type="button" class="btn primary" id="daily-share">Share my result</button>
+            <span class="daily-shared" id="daily-shared" hidden></span>
+          </div>
+          <p class="pod-milestone" id="daily-milestone" hidden></p>
+          <div class="pod-after">
+            <div class="daily-stat pod-streak"><strong><span class="flame" aria-hidden="true">&#128293;</span><span id="daily-streak">0</span></strong><span>day streak</span><small id="daily-goal"></small></div>
+            <div class="daily-stat"><strong id="daily-next">--:--:--</strong><span>until the next prompt</span><small>Come back to keep your streak</small></div>
           </div>
         </div>
         <button type="button" class="daily-back" id="daily-back" hidden>&larr; Back to today&rsquo;s prompt</button>
@@ -87,7 +116,7 @@
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="site.js?v=28"></script>
-  <script src="takes.js?v=11"></script>
+  <script src="site.js?v=32"></script>
+  <script src="takes.js?v=19"></script>
 </body>
 </html>

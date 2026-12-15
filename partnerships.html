@@ -8,8 +8,8 @@
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=90">
 </head>
 <body>
   <header class="nav">
@@ -24,90 +24,128 @@
   </header>
 
   <main>
-    <!-- HERO: photo collage -->
-    <section class="pt-hero">
-      <div class="pt-collage" aria-hidden="true">
-        <img src="assets/hero/wall-2.jpg" alt="">
-        <img src="assets/events/session-6-oct7.jpg" alt="">
-        <img src="assets/hero/wall-4.jpg" alt="">
-        <img src="assets/events/circle-point.jpg" alt="">
-        <img src="assets/hero/wall-5.jpg" alt="">
-        <img src="assets/events/founders-mingle.jpg" alt="">
-      </div>
-      <div class="pt-hero-inner">
-        <img class="pt-hero-logo" src="assets/logo-mark.png" alt="We Just Chattin">
-        <h1>Let&rsquo;s build <em>community</em> together.</h1>
-        <div class="actions center">
-          <a class="btn primary" href="#contact">Partner with us</a>
-          <a class="btn ghost" href="#formats">See what we make</a>
+    <!-- HERO -->
+    <section class="pk-hero bx-hero">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/hero/mix-1.jpg" aria-hidden="true"><source src="assets/hero/mix-1.mp4" type="video/mp4"></video>
+      <div class="bx-hero-inner">
+        <p class="fx-mono fx-accent">For brands</p>
+        <h1 class="fx-display">Your brand,<br>in the conversation<br><span>everyone stops to watch.</span></h1>
+        <p class="bx-sub">We build brands into our viral content formats and campus events that young people actually watch and show up to.</p>
+        <div class="fx-btns">
+          <a class="fx-btn" href="#contact">Book a call &rarr;</a>
+          <a class="fx-btn fx-btn-ghost" href="#work">See the work</a>
         </div>
       </div>
+      <svg class="bx-sticker" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="bx-circle" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#ffd400"/>
+        <text><textPath href="#bx-circle" textLength="448" lengthAdjust="spacing">CONVERSATIONS NOT ADS &#9733; CONVERSATIONS NOT ADS &#9733;</textPath></text>
+        <text class="bx-sticker-mid" x="100" y="112" text-anchor="middle">WJC</text>
+      </svg>
     </section>
 
-    <!-- FORMATS: show-style cards -->
-    <section id="formats" class="section pt-formats">
-      <h2 class="pt-h">What we make</h2>
-      <div class="pt-cards">
-        <a class="pt-card" href="https://www.tiktok.com/@wejchattin" target="_blank" rel="noopener">
-          <img src="assets/hero/wall-3.jpg" alt="" loading="lazy">
-          <div class="pt-card-body"><h3>Street interviews</h3><p>One statement. Real reactions on camera.</p><span>Watch &#8599;</span></div>
-        </a>
-        <a class="pt-card" href="chapters/howard.html">
-          <img src="assets/events/session-6-oct7.jpg" alt="" loading="lazy">
-          <div class="pt-card-body"><h3>Weekly sessions</h3><p>A packed room picks sides and talks it out.</p><span>See the chapter &rarr;</span></div>
-        </a>
-        <a class="pt-card" href="https://www.instagram.com/reel/DdhtQbxNPCv/" target="_blank" rel="noopener">
-          <img src="assets/events/walk-n-talk-sep16.jpg" alt="" loading="lazy">
-          <div class="pt-card-body"><h3>Walk N&rsquo; Talk</h3><p>300 strangers walked the National Mall together.</p><span>Watch the recap &#8599;</span></div>
-        </a>
-        <a class="pt-card pt-card-yellow" href="takes.html">
-          <div class="pt-card-body"><h3>Prompt of the Day</h3><p>A new statement every day. Agree or disagree, then see the split.</p><span>Vote today &rarr;</span></div>
-        </a>
+    <!-- TICKER -->
+    <div class="bx-ticker" aria-hidden="true">
+      <div class="bx-ticker-track">
+        <span>Conversations, not ads</span><span>&#9733;</span><span>Street interviews</span><span>&#9733;</span><span>Campus events</span><span>&#9733;</span><span>TikTok</span><span>&#9733;</span><span>Instagram</span><span>&#9733;</span>
+        <span>Conversations, not ads</span><span>&#9733;</span><span>Street interviews</span><span>&#9733;</span><span>Campus events</span><span>&#9733;</span><span>TikTok</span><span>&#9733;</span><span>Instagram</span><span>&#9733;</span>
+      </div>
+    </div>
+
+    <!-- AUDIENCE: totals only (Dec 9 2026). Detailed demographics live in the pitch deck, not here. -->
+    <section class="fx-wrap bx-aud" id="audience">
+      <div class="bx-aud-top" data-reveal>
+        <p class="fx-mono fx-accent">Who you reach</p>
+        <h2 class="fx-h2">Young people who actually pay attention.</h2>
+        <p class="bx-aud-lede">College students and young professionals, on HBCU campuses, across the DMV and all over TikTok and Instagram.</p>
+      </div>
+      <div class="bx-nums">
+        <div class="fx-card" data-reveal><strong data-count="36" data-suffix="M+">36M+</strong><span class="fx-mono">Total views</span></div>
+        <div class="fx-card" data-reveal><strong data-count="25" data-suffix="K+">25K+</strong><span class="fx-mono">Followers</span></div>
+        <div class="fx-card" data-reveal><strong data-count="1500" data-suffix="+">1,500+</strong><span class="fx-mono">Event attendees</span></div>
+        <div class="fx-card" data-reveal><strong data-count="20" data-suffix="+">20+</strong><span class="fx-mono">In-person events</span></div>
       </div>
     </section>
 
-    <!-- STATS (Dec 9 2026: TikTok views summed from all 154 videos = 15.7M; Instagram reel views summed from all 255 reels = 18.3M, plus 2.7M posts/carousels from the WJC Instagram Reels Tracker sheet as of Nov 18) -->
-    <section class="pt-stats">
-      <div class="pt-stats-inner">
-        <div class="pt-stat"><strong>36M+</strong><span>Views</span><p>Across TikTok and Instagram</p></div>
-        <div class="pt-stat"><strong>1.8M</strong><span>TikTok likes</span><p>On 150+ videos</p></div>
-        <div class="pt-stat"><strong>25K+</strong><span>Followers</span><p>TikTok, Instagram and YouTube</p></div>
-        <div class="pt-stat"><strong>20+</strong><span>Events</span><p>Free, in person, in the DMV</p></div>
-      </div>
-      <p class="pt-audience">Campus-first. College students and young professionals in DC, Maryland and Virginia.</p>
-    </section>
-
-    <!-- WAYS TO PARTNER -->
-    <section id="offer" class="section">
-      <h2 class="pt-h">Ways to partner</h2>
-      <div class="pt-offers">
-        <div class="pt-offer"><span>01</span><h3>Custom episode</h3><p>A conversation built around a topic your brand cares about.</p></div>
-        <div class="pt-offer"><span>02</span><h3>Event sponsorship</h3><p>Your name on a session or Walk N&rsquo; Talk, plus recap content.</p></div>
-        <div class="pt-offer"><span>03</span><h3>Product integration</h3><p>Your product in our guests&rsquo; hands, as part of the conversation.</p></div>
-        <div class="pt-offer"><span>04</span><h3>Social posts</h3><p>Short posts on TikTok and Instagram, per post or as a package.</p></div>
-        <div class="pt-offer"><span>05</span><h3>Campus activations</h3><p>Pop-up chats, panels and workshops with your organization.</p></div>
-      </div>
-    </section>
-
-    <!-- PAST PARTNERS -->
-    <section class="section">
-      <h2 class="pt-h">Past partners</h2>
-      <div class="cases">
-        <article class="case">
-          <video class="case-video" controls playsinline preload="metadata" poster="assets/partners/buttah.jpg" src="assets/partners/buttah.mp4"></video>
-          <div class="body">
-            <img class="case-logo" src="assets/partners/buttah-skin.png" alt="Buttah Skin">
-            <h3>Sponsored street interview</h3>
-            <p>A campus conversation on whether HBCU alumni give back enough, with Buttah&rsquo;s Glow for Good campaign built into the episode instead of tacked on.</p>
+    <!-- CASE STUDIES: Fallen-style cards with a phone-frame video -->
+    <section class="fx-wrap" id="work">
+      <p class="fx-mono fx-accent" data-reveal>Case studies</p>
+      <h2 class="fx-h2" data-reveal>Brands we&rsquo;ve worked with.</h2>
+      <div class="fx-cases">
+        <article class="fx-card fx-case" data-reveal>
+          <div class="fx-phone">
+            <video controls playsinline preload="metadata" poster="assets/partners/buttah.jpg" src="assets/partners/buttah.mp4"></video>
+            <span class="fx-phone-tag fx-mono">WJC</span>
+          </div>
+          <div class="fx-case-body">
+            <p class="fx-mono fx-accent">Branded content</p>
+            <h3>Buttah Skin &times; We Just Chattin</h3>
+            <p>A street interview on whether HBCU alumni give back enough, with Buttah&rsquo;s Glow for Good campaign built into the question instead of cutting into it.</p>
+            <dl class="fx-meta">
+              <div><dt class="fx-mono">Format</dt><dd>Street interview</dd></div>
+              <div><dt class="fx-mono">Posted on</dt><dd>TikTok + Instagram</dd></div>
+            </dl>
           </div>
         </article>
-        <article class="case">
-          <div class="case-logo-panel"><img src="assets/partners/capital-city.png" alt="Capital City Mambo Sauce"></div>
-          <div class="body">
-            <h3>Homecoming activation</h3>
-            <p>Howard homecoming with Capital City Mambo Sauce: bottles in hand, we quizzed the yard on its DC knowledge, from the flag to the HBCUs to the chant.</p>
+        <article class="fx-card fx-case" data-reveal>
+          <div class="fx-phone fx-phone-brand">
+            <img src="assets/partners/capital-city.png" alt="Capital City Mambo Sauce">
+            <span class="fx-phone-tag fx-mono">WJC</span>
+          </div>
+          <div class="fx-case-body">
+            <p class="fx-mono fx-accent">Branded content</p>
+            <h3>Capital City &times; We Just Chattin</h3>
+            <p>Mambo Sauce in hand at Howard homecoming while we quizzed the yard on DC. A local brand in front of students on the biggest weekend of the year.</p>
+            <dl class="fx-meta">
+              <div><dt class="fx-mono">Format</dt><dd>Homecoming street quiz</dd></div>
+              <div><dt class="fx-mono">Where</dt><dd>Howard homecoming</dd></div>
+            </dl>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- SERVICES: Overtime-style photo tiles that flip to show details -->
+    <section class="fx-wrap" id="services">
+      <p class="fx-mono fx-accent" data-reveal>Ways to work with us</p>
+      <h2 class="fx-h2" data-reveal>Pick one. Or do both.</h2>
+      <div class="fx-flips">
+        <button type="button" class="fx-flip" data-reveal aria-label="Branded content: show details">
+          <span class="fx-flip-inner">
+            <span class="fx-flip-front">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/hero/wall-2.jpg" aria-hidden="true"><source src="assets/hero/wall-2.mp4" type="video/mp4"></video>
+              <span class="fx-flip-label"><span class="fx-mono">01</span>Branded content</span>
+              <span class="fx-flip-hint fx-mono">Tap to flip</span>
+            </span>
+            <span class="fx-flip-back">
+              <span class="fx-mono">01 / Branded content</span>
+              <span class="fx-flip-h">Put your brand inside our content.</span>
+              <span class="fx-flip-list">
+                <span>Custom videos in our viral formats, built around your topic</span>
+                <span>Your product in our guests&rsquo; hands</span>
+                <span>Posted to our audience on TikTok and Instagram</span>
+              </span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="fx-flip" data-reveal aria-label="Experiential: show details">
+          <span class="fx-flip-inner">
+            <span class="fx-flip-front">
+              <img src="assets/events/session-6-oct7.jpg" alt="" loading="lazy">
+              <span class="fx-flip-label"><span class="fx-mono">02</span>Experiential</span>
+              <span class="fx-flip-hint fx-mono">Tap to flip</span>
+            </span>
+            <span class="fx-flip-back">
+              <span class="fx-mono">02 / Experiential</span>
+              <span class="fx-flip-h">Meet our community in person.</span>
+              <span class="fx-flip-list">
+                <span>Sponsor a weekly session or a Walk N&rsquo; Talk</span>
+                <span>Campus pop-ups, panels and workshops</span>
+                <span>Activations at big moments like homecoming</span>
+              </span>
+            </span>
+          </span>
+        </button>
       </div>
     </section>
 
@@ -115,13 +153,19 @@
     <section id="contact" class="pt-talk">
       <img src="assets/events/handshake.jpg" alt="Two students shake hands and smile at a We Just Chattin event" loading="lazy">
       <div class="pt-talk-body">
-        <h2>Let&rsquo;s talk.</h2>
+        <h2>Let&rsquo;s set up a <span class="pk-hand">conversation.</span></h2>
         <p>Tell us who you want to reach. We&rsquo;ll come back with a plan.</p>
-        <a class="btn dark" href="mailto:wejchattin@gmail.com?subject=Partnership%20inquiry">Email us</a>
+        <div class="pt-talk-btns">
+          <!-- BOOK A CALL: swap this href for the Google Calendar booking page or Calendly link when it exists -->
+          <a class="fx-btn fx-btn-dark" id="book-call" href="mailto:wejchattin@gmail.com?subject=Book%20a%20call%20with%20We%20Just%20Chattin&amp;body=Who%20we%20are%3A%0AWhat%20we%20want%20to%20do%3A%0AA%20few%20times%20that%20work%3A">Book a call &rarr;</a>
+          <a class="pt-email-btn" href="mailto:wejchattin@gmail.com?subject=Partnership%20inquiry">Or email us</a>
+        </div>
         <a class="pt-mail" href="mailto:wejchattin@gmail.com">wejchattin@gmail.com</a>
       </div>
     </section>
   </main>
+
+  <a class="bx-float fx-btn" id="bx-float" href="#contact">Book a call &rarr;</a>
 
   <footer>
     <div class="foot-grid">
@@ -151,6 +195,21 @@
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="site.js?v=28"></script>
+  <script src="site.js?v=32"></script>
+  <script>
+    // Floating "Book a call" pill: shows after the hero, hides at the contact section
+    (function () {
+      var pill = document.getElementById('bx-float'), hero = document.querySelector('.bx-hero'), talk = document.getElementById('contact');
+      if (!pill || !('IntersectionObserver' in window)) return;
+      var heroOut = false, talkIn = false;
+      function set() { pill.classList.toggle('is-on', heroOut && !talkIn); }
+      new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; set(); }).observe(hero);
+      new IntersectionObserver(function (e) { talkIn = e[0].isIntersecting; set(); }).observe(talk);
+    })();
+    // Flip tiles: tap/click toggles (hover also flips on desktop via CSS)
+    document.querySelectorAll('.fx-flip').forEach(function (b) {
+      b.addEventListener('click', function () { b.classList.toggle('is-flipped'); });
+    });
+  </script>
 </body>
 </html>

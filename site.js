@@ -120,3 +120,45 @@ if (pform) {
   });
 }
 
+
+// ---- Motion: things move as you scroll ------------------------------------------------------
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Fade sections up as they come into view
+const revealEls = document.querySelectorAll('[data-reveal], .section, .collage .c-item');
+if ('IntersectionObserver' in window && !calm) {
+  document.documentElement.classList.add('js-reveal');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  revealEls.forEach(el => io.observe(el));
+}
+
+// Collage: pieces drift at different speeds
+const drift = document.querySelectorAll('[data-speed]');
+if (drift.length && !calm) {
+  let ticking = false;
+  const move = () => {
+    drift.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect(), mid = r.top + r.height / 2 - innerHeight / 2;
+      el.style.setProperty('--y', (mid * parseFloat(el.dataset.speed)).toFixed(1) + 'px');
+    });
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  move();
+}
+
+// Count-up numbers ([data-count] with optional data-suffix) when they come into view
+const counters = document.querySelectorAll('[data-count]');
+if (counters.length && 'IntersectionObserver' in window && !calm) {
+  const run = el => {
+    const end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (end * e).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), { threshold: 0.6 });
+  counters.forEach(el => co.observe(el));
+}

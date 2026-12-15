@@ -10,8 +10,8 @@
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=90">
 </head>
 <body class="home">
   <header class="nav">
@@ -25,6 +25,21 @@
     </nav>
   </header>
 
+
+  <!-- GAME POP-UP: today's prompt fills the screen on arrival; close it to see the site -->
+  <div class="pod-overlay" id="pod-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="ov-text">
+    <button type="button" class="ov-close" id="ov-close" aria-label="Close and go to the site">&times;</button>
+    <div class="ov-inner">
+      <p class="ov-top">Prompt of the Day <b id="ov-num">#1</b><span class="ov-streak" id="ov-streak" hidden> &middot; &#128293; <b id="ov-streak-n">0</b></span></p>
+      <h2 class="ov-text" id="ov-text"></h2>
+      <div class="ov-votes">
+        <button type="button" class="ov-vote agree" data-vote="agree">Agree</button>
+        <button type="button" class="ov-vote disagree" data-vote="disagree">Disagree</button>
+      </div>
+      <p class="ov-how">Vote, then guess how everyone else voted. New prompt every day.</p>
+    </div>
+    <button type="button" class="ov-skip" id="ov-skip">Skip to the site &darr;</button>
+  </div>
   <main>
     <!-- HERO: full-bleed video wall (Atlas / Rox) + centered serif statement (Grail) -->
     <section class="hero">
@@ -37,47 +52,41 @@
       </div>
       <div class="hero-inner">
         <h1>Building <em>community</em> through thought&#8209;provoking <em>conversations.</em></h1>
-        <div class="actions center">
-          <a class="btn primary" href="takes.html">Prompt of the Day</a>
+        <div class="home-pod" id="home-pod">
+          <p class="hp-top"><span>Prompt of the Day <b id="hp-num">#1</b></span><span class="hp-streak" id="hp-streak" hidden>&#128293; <b id="hp-streak-n">0</b></span></p>
+          <p class="hp-text" id="hp-text"></p>
+          <div class="hp-votes" id="hp-votes">
+            <button type="button" class="hp-vote agree" data-vote="agree">Agree</button>
+            <button type="button" class="hp-vote disagree" data-vote="disagree">Disagree</button>
+          </div>
+          <div class="hp-done" id="hp-done" hidden>
+            <span id="hp-you"></span>
+            <a href="takes.html">See the results &rarr;</a>
+          </div>
+          <p class="hp-yday" id="hp-yday" hidden></p>
+          <p class="hp-next">New prompt in <b id="hp-next">--</b></p>
         </div>
       </div>
     </section>
 
-    <!-- SUBMIT: invite a prompt; the prompts themselves live on the Prompts page -->
-    <section id="submit" class="section submit-home">
-      <div class="submit-cta">
-        <div><strong>Want your prompt to be the Prompt of the Day?</strong></div>
-        <a class="btn dark" href="prompt.html">Submit your own prompt</a>
-      </div>
+    <!-- ABOUT: a short hello -->
+    <section class="home-about" data-reveal>
+      <p class="home-about-text">We Just Chattin is a community media platform built on the idea that good conversation brings people together. We believe that when people listen to understand, strangers become <em>community.</em></p>
+      <a class="text-link" href="about.html">About us &rarr;</a>
     </section>
 
-    <!-- INTRO BAND: yellow, photo + a short hello -->
-    <section class="band">
-      <div class="band-inner">
-        <figure class="photo-annot">
-          <img src="assets/events/circle-point.jpg" alt="A student in a red striped shirt makes his point to a circle of students leaning in at a We Just Chattin session in Founders Library" loading="lazy" width="1200" height="1800">
-        </figure>
-        <div>
-          <h2>We&rsquo;re We Just Chattin.</h2>
-          <p>We Just Chattin is a community media platform built on the idea that good conversation brings people together. We believe that when people listen to understand, strangers become community.</p>
-          <a class="btn dark" href="about.html">About us</a>
-        </div>
-      </div>
+    <!-- STATS -->
+    <section class="home-stats" data-reveal>
+      <div><strong>36M+</strong><span>views across TikTok and Instagram</span></div>
+      <div><strong>1.8M</strong><span>TikTok likes</span></div>
+      <div><strong>25K+</strong><span>followers</span></div>
+      <div><strong>20+</strong><span>events</span></div>
     </section>
 
-    <!-- STATS (real numbers, pulled Nov 15 2026; Instagram from the WJC Instagram Reels Tracker sheet: 15.3M reels + 2.7M posts/carousels) -->
-    <section class="stats">
-      <div class="stat"><strong>36M+</strong><span>views across TikTok and Instagram</span></div>
-      <div class="stat"><strong>1.8M</strong><span>TikTok likes</span></div>
-      <div class="stat"><strong>25K+</strong><span>followers across platforms</span></div>
-      <div class="stat"><strong>20+</strong><span>community events hosted</span></div>
-      <a class="stats-link" href="partnerships.html">Full numbers for partners →</a>
-    </section>
-
-    <!-- PARTNER CTA -->
-    <section class="cta-band">
-      <p>Want to work with us? Sponsor an episode or an event, or get your product in the clips.</p>
-      <a class="btn primary" href="partnerships.html">Partner with us</a>
+    <!-- TWO WAYS IN -->
+    <section class="home-ways" data-reveal>
+      <a class="way" href="prompt.html"><span>Got a question?</span><strong>Submit a prompt &rarr;</strong></a>
+      <a class="way" href="partnerships.html"><span>Brands and organizations</span><strong>Partner with us &rarr;</strong></a>
     </section>
   </main>
 
@@ -109,6 +118,7 @@
     <p class="copy">&copy; <span id="year"></span> We Just Chattin &middot; Washington, DC</p>
   </footer>
 
-  <script src="site.js?v=28"></script>
+  <script src="site.js?v=32"></script>
+  <script src="takes.js?v=19"></script>
 </body>
 </html>
