@@ -1308,3 +1308,9 @@ footer { border-top: 0; padding-top: 2rem; }
 .about-band .band-inner { grid-template-columns: 1.75fr 1fr; }
 .about-band .photo-annot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center 40%; }
 @media (max-width: 800px) { .about-band .band-inner { grid-template-columns: 1fr; } }
+/* Pop-up: "Skip to the site" sits below the content instead of on top of it */
+.pod-overlay { display: flex; flex-direction: column; align-items: center; overflow-y: auto; padding-bottom: 1.5rem; }
+.pod-overlay[hidden] { display: none; }
+.pod-overlay .ov-inner { margin: auto 0; width: 100%; }
+.pod-overlay .ov-skip { position: static; transform: none; flex: none; margin-top: 2rem; padding: 0.5rem 1rem; }
+.pod-overlay .ov-text { font-size: clamp(2.6rem, min(8.5vw, 13vh), 7.5rem); }
