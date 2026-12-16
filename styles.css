@@ -1315,3 +1315,13 @@ footer { border-top: 0; padding-top: 2rem; }
 .pod-overlay .ov-inner { margin: auto 0; width: 100%; }
 .pod-overlay .ov-skip { position: static; transform: none; flex: none; margin-top: 2rem; padding: 0.5rem 1rem; }
 .pod-overlay .ov-text { font-size: clamp(2.6rem, min(8.5vw, 13vh), 7.5rem); }
+/* Howard team: baby-photo grid like the About page */
+.hw-team-grid { margin-top: 2.5rem; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); text-align: center; }
+.hw-team-grid .member img { width: 100%; object-position: center 25%; border-radius: 18px; }
+.hw-team-grid .member strong { font-size: 1.05rem; font-weight: 700; }
+@media (max-width: 600px) { .hw-team-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; } }
+.hw-team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+.hw-team-grid .member { width: 190px; }
+@media (max-width: 600px) { .hw-team-grid { gap: 0.8rem; } .hw-team-grid .member { width: calc(50% - 0.4rem); } }
+.hw-team-grid .member span { display: block; margin-top: 0.2rem; color: var(--accent); font-size: 0.85rem; font-weight: 500; }
+@media (min-width: 601px) { .hw-team-grid { max-width: 1000px; margin-left: auto; margin-right: auto; } .hw-team-grid .member { width: calc(25% - 0.95rem); } }
