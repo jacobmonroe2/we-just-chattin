@@ -30,15 +30,23 @@ const TAKES = [
   { id: 'gentle',       text: 'Gentle parenting does not work.' },
   { id: 'cheat',        text: 'You can be in love and still cheat.', where: 'Asked on the Yard' },
   { id: 'haircut',      text: 'You should cut your hair for a job.', where: 'Asked on the Yard' },
-  { id: 'bodycount',    text: 'Body count shouldn’t matter.' },
+  { id: 'artist', text: 'You should separate the art from the artist.' },
   { id: 'christian',    text: 'Howard is a Christian school.', watch: 'https://www.instagram.com/p/Dd2MfcsCVTS/' },
-  { id: 'bodypos',      text: 'Body positivity makes an excuse for obesity.', where: 'Asked at Session 6' },
   { id: 'ancestors',    text: 'We’re failing our ancestors.', watch: 'https://www.instagram.com/p/DfiIDP9m0dR/' },
   { id: 'colorism',     text: 'Lightskins cannot face colorism.' },
   { id: 'whiteschools', text: 'Black parents shouldn’t put their kids in white schools.', where: 'Asked at Session 4' },
   { id: 'dl',           text: 'Calling a man DL is homophobic.', watch: 'https://www.instagram.com/p/DfQP0urEiLd/' },
   { id: 'interracial',  text: 'It is anti-Black to date someone outside of our race.' },
-  { id: 'homophobic',   text: 'Black women are more homophobic than Black men.', watch: 'https://www.instagram.com/p/DeSd5aACVND/' }
+  { id: 'publicfigures', text: 'Public figures have a duty to speak on politics.' },
+  { id: 'genderroles', text: 'We don’t need gender roles.' },
+  { id: 'fathers', text: 'Fathers should have a say in abortion decisions.' },
+  { id: 'gta6', text: 'GTA 6 over-sexualizes women.' },
+  { id: 'morals', text: 'You cannot have strong morals without religion.' },
+  { id: 'straighthair', text: 'It’s anti-Black to straighten your hair.' },
+  { id: 'takeback', text: 'It’s not wrong to take someone back who cheated.' },
+  { id: 'attractive', text: 'Attractiveness gets you further than intelligence.' },
+  { id: 'billionaires', text: 'Billionaires can’t be ethical.' },
+  { id: 'morality', text: 'Morality comes from religion.' }
 ];
 
 // ============================================================================================
