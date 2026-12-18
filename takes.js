@@ -32,7 +32,7 @@ const TAKES = [
   { id: 'haircut',      text: 'You should cut your hair for a job.', where: 'Asked on the Yard' },
   { id: 'artist', text: 'You should separate the art from the artist.' },
   { id: 'christian',    text: 'Howard is a Christian school.', watch: 'https://www.instagram.com/p/Dd2MfcsCVTS/' },
-  { id: 'ancestors',    text: 'We’re failing our ancestors.', watch: 'https://www.instagram.com/p/DfiIDP9m0dR/' },
+  { id: 'attractive', text: 'Attractiveness gets you further than intelligence.' },
   { id: 'colorism',     text: 'Lightskins cannot face colorism.' },
   { id: 'whiteschools', text: 'Black parents shouldn’t put their kids in white schools.', where: 'Asked at Session 4' },
   { id: 'dl',           text: 'Calling a man DL is homophobic.', watch: 'https://www.instagram.com/p/DfQP0urEiLd/' },
@@ -44,7 +44,7 @@ const TAKES = [
   { id: 'morals', text: 'You cannot have strong morals without religion.' },
   { id: 'straighthair', text: 'It’s anti-Black to straighten your hair.' },
   { id: 'takeback', text: 'It’s not wrong to take someone back who cheated.' },
-  { id: 'attractive', text: 'Attractiveness gets you further than intelligence.' },
+  { id: 'ancestors',    text: 'We’re failing our ancestors.', watch: 'https://www.instagram.com/p/DfiIDP9m0dR/' },
   { id: 'billionaires', text: 'Billionaires can’t be ethical.' },
   { id: 'morality', text: 'Morality comes from religion.' }
 ];
