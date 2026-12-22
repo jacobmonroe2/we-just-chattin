@@ -1,6 +1,6 @@
 // Prompt of the Day: one prompt a day, like a daily word game.
 // Vote agree or disagree, then the split shows, plus your streak, a countdown to tomorrow's
-// prompt and a result to share. Past days stay open in the archive below.
+// prompt and a result to share. Past prompts aren't listed; they open only from their share links.
 //
 // Votes post into a Google Form (VOTES.action / VOTES.fields) and the linked Sheet is
 // shared read-only by link, so the page reads the tallies back as CSV (VOTES.csv). The sheet
@@ -36,7 +36,7 @@ const TAKES = [
   { id: 'colorism',     text: 'Lightskins cannot face colorism.' },
   { id: 'whiteschools', text: 'Black parents shouldn’t put their kids in white schools.', where: 'Asked at Session 4' },
   { id: 'dl',           text: 'Calling a man DL is homophobic.', watch: 'https://www.instagram.com/p/DfQP0urEiLd/' },
-  { id: 'interracial',  text: 'It is anti-Black to date someone outside of our race.' },
+  { id: 'billionaires', text: 'Billionaires can’t be ethical.' },
   { id: 'publicfigures', text: 'Public figures have a duty to speak on politics.' },
   { id: 'genderroles', text: 'We don’t need gender roles.' },
   { id: 'fathers', text: 'Fathers should have a say in abortion decisions.' },
@@ -45,7 +45,7 @@ const TAKES = [
   { id: 'straighthair', text: 'It’s anti-Black to straighten your hair.' },
   { id: 'takeback', text: 'It’s not wrong to take someone back who cheated.' },
   { id: 'ancestors',    text: 'We’re failing our ancestors.', watch: 'https://www.instagram.com/p/DfiIDP9m0dR/' },
-  { id: 'billionaires', text: 'Billionaires can’t be ethical.' },
+  { id: 'interracial',  text: 'It is anti-Black to date someone outside of our race.' },
   { id: 'morality', text: 'Morality comes from religion.' }
 ];
 
@@ -107,8 +107,8 @@ const POD = (() => {
   // Seconds until midnight in DC (when the next prompt drops)
   const secondsLeft = () => {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date());
-    const get = k => +parts.find(p => p.type === k).value % 24;
-    return 86400 - (get('hour') * 3600 + get('minute') * 60 + get('second'));
+    const get = k => +parts.find(p => p.type === k).value;
+    return 86400 - (get('hour') % 24 * 3600 + get('minute') * 60 + get('second'));
   };
   const clock = left => [Math.floor(left / 3600), Math.floor(left % 3600 / 60), left % 60].map(x => String(x).padStart(2, '0')).join(':');
   const hm = left => { const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60); return h ? h + 'h ' + m + 'm' : m + 'm'; };
@@ -374,26 +374,6 @@ if (card) {
     $('daily-streak').textContent = s;
     $('daily-goal').textContent = s === 0 ? 'Vote daily to start a streak'
       : goal ? (goal - s) + ' more ' + (goal - s === 1 ? 'day' : 'days') + ' to ' + goal : 'Legend status';
-    renderArchive();
-  };
-
-  const renderArchive = () => {
-    const today = POD.todayN(), list = $('archive-list'), wrap = $('archive');
-    list.innerHTML = '';
-    for (let n = today - 1; n >= Math.max(1, today - 30); n--) {
-      const t = POD.takeFor(n), m = POD.mine()[t.id], li = document.createElement('li');
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'arch-item' + (n === showing ? ' on' : '');
-      const meta = document.createElement('span'); meta.className = 'arch-meta'; meta.textContent = '#' + n + ' · ' + POD.short(n);
-      const txt = document.createElement('span'); txt.className = 'arch-text'; txt.textContent = t.text;
-      const out = document.createElement('span'); out.className = 'arch-out';
-      const sc = m && POD.scoreFor(t.id);
-      out.textContent = !m ? 'Vote' : sc && sc.done && !sc.unscored ? sc.tier.icon + ' +' + sc.pts + ' pts · ' + sc.actual + '% agree'
-        : (m.vote === 'agree' ? 'You agreed · ' : 'You disagreed · ') + POD.pct(t.id).agree + '% agree';
-      b.append(meta, txt, out);
-      b.addEventListener('click', () => { showing = n; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-      li.appendChild(b); list.appendChild(li);
-    }
-    wrap.hidden = today <= 1;
   };
 
   const tick = () => {
